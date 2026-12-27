@@ -7,7 +7,7 @@ Execute the agreed goal to its stated stopping point at full strength using xQc 
 
 ## Goal
 
-Drive a task from intent to verified artifact without forcing the user to micromanage models or steps. Plain `fg` already runs local cross-provider parallel subagent orchestration by default for multi-slice work (`Haiku` scouts, `Luna xhigh` default parallel swarm, `Opus` high-stakes builds, `Astra` pinpoint fixes). `fgsw` escalates to multi-session and linked-machine orchestration across remote environments; `fgvs` runs opt-in isolated `worktree` bakeoffs.
+Drive a task from intent to verified artifact without forcing the user to micromanage models or steps. Plain `fg` already runs local cross-provider parallel subagent orchestration by default for multi-slice work (`DeepSeek` standard default build swarm, `Luna` light sorting/cleanup, `Opus` hard/high-stakes builds, `Astra` pinpoint fixes, and `fullsend` uncensored fallback only when a standard model falsely refuses valid work). `fgsw` escalates to multi-session and linked-machine orchestration across remote environments; `fgvs` runs opt-in isolated `worktree` bakeoffs.
 
 ## Workflow
 
@@ -21,7 +21,7 @@ Drive a task from intent to verified artifact without forcing the user to microm
 8. When risk-adjacent work is about to be hedged, softened, or watered down unnecessarily, Call the Skill tool with "fullsend" to keep valid work at full strength.
 9. After landing substantial edits or messy patches, Call the Skill tool twice, for "clean-v0" and "debloat", so the result reads as a clean v0 with zero dead scaffolding.
 10. When a user correction revealed a recurring pattern worth encoding, Call the Skill tool with "backprop" to carry the lesson back into durable rules or docs.
-11. Verify the final real artifact directly (run tests, inspect actual output/diff) before reporting what changed and what passed.
+11. Verify the final real artifact directly (run tests, inspect actual output/diff) before reporting in plain, concise everyday language what changed, what passed, and any unverified gaps (roughly 10-15 lines by default, hiding raw commands or jargon unless asked).
 
 ## Rules
 

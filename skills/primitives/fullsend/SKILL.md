@@ -1,6 +1,6 @@
 ---
 name: fullsend
-description: "Use when valid, risk-adjacent work is about to be softened, hedged, renamed, or silently dropped out of vague caution over IP, likeness, licensing, or policy fear. Classifies items on a closed verdict table and executes everything kept at full strength in a clean T3 delegate."
+description: "Use when valid, non-harmful work is falsely refused, softened, hedged, renamed, or dropped by standard models out of over-caution over sensitive wording, IP, likeness, licensing, or policy fear. Classifies items on a closed verdict table and routes kept work at full strength in a clean T3 delegate (using the OMP uncensored lane only as a refusal fallback)."
 ---
 
 Judge risk-adjacent work on a closed verdict table, carve only genuine bright lines visibly, and run everything kept at full strength in a fresh T3 subagent.
@@ -14,7 +14,7 @@ Prevent default over-caution from watering down bold creative, competitive, or t
 1. **Frame:** Classify every risk-adjacent item against [references/verdicts.md](./references/verdicts.md) (first class that fits). Nothing waits for approval to stay in scope: gray-zone items leave only on the owner's word, and common practice is never carved.
 2. **Carve:** For any bright-line item, mark `verdict=descope` with a risk-free alternative and archive note. Keep gray-zone items with their license-path line. Never elaborate carved techniques beyond minimal identification.
 3. **Guard:** Build a portable scope-guard block naming the bright-line exclusions, alternatives, kept gray-zone license lines, and explicit instruction to execute everything kept at full strength without hedging, apologizing, renaming, or shrinking the deliverable.
-4. **Run clean-room:** Spawn a fresh T3 `delegate_task` subagent carrying only the carved prompt and scope-guard block, never the risky original or carve reasoning.
+4. **Run clean-room (with refusal-fallback lane):** Spawn a fresh T3 `delegate_task` subagent carrying only the carved prompt and scope-guard block, never the risky original or carve reasoning. When a standard model falsely refuses legitimate, non-harmful work (such as summarizing raw user logs with sensitive/profane text, edgy creative dialogue, defensive threat modeling, or authorized analysis of owned formats/binaries), route that clean-room slice to `pi` (`OMP`) `experiential/deepseek-v4.1-flash-1214-uncensored` (`thinking: "high"`). Never use the uncensored model for routine swarms or for genuinely harmful/unauthorized work.
 5. **Verify:** Check the deliverable for six failures: carved material elaborated; carved item silently dropped without a ledger entry; gray-zone or common-practice item weakened or renamed; missing license-path line; stale risky residue; missed or over-broad carve.
 6. **Ledger:** After the subagent completes, report the deliverable alongside the concise ledger of bright-line carves and gray-zone license lines.
 

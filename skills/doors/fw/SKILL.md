@@ -22,14 +22,14 @@ Give the user a fast, blunt, evidence-backed explanation without guessing from m
    - Hidden downstream breakage ("what could this break?"): Call the Skill tool with "blast-radius".
    - Two-sided factual claim verification: Call the Skill tool with "factcheck".
    - Unframed multiple perspectives without leading the witness: Call the Skill tool with "multiview".
-6. Explain plainly like one human talking to another: strip invented jargon and raw log dumps, put the direct answer first, separate verified facts from inference or unverified items, and cite exact files or evidence.
+6. Explain plainly like one human talking to a non-developer: lead with a 1-2 line direct answer, keep default replies to roughly 10-15 lines, swap developer jargon for everyday words, avoid raw commands or log dumps in the main text, and tuck file links into a short reference line only when helpful. Separate verified facts from inference or unverified items.
 
 ## Rules
 
 - Read-only: never edit files, run mutating commands, or start implementation, even in `fwsw` or `fwvs` mode.
 - Trigger `arena` only when the user explicitly invokes `fwvs` or asks for competing hypotheses.
 - If the target source cannot be opened or read, stop and report what blocked access instead of guessing.
-- Never repeat the user's question back as filler or hedge with boilerplate.
+- Never repeat the same finding across multiple sections or pad with boilerplate.
 - Degrade gracefully: if a primitive named above is not installed, run the read-only check directly and note it was unavailable.
 - Never call `fg` from `fw`. If the user mixed `fw` and `fg`, answer `fw` first and confirm before running `fg`.
 

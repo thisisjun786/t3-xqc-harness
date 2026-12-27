@@ -21,17 +21,19 @@ Read [references/routing.md](./references/routing.md) for 2-axis stakes-based mo
    - **Tier 2 (`sw`, Multi-Session & Multi-Machine):** Inspect `t3_environment_links` and remote projects, actively fan out work across available linked remote environments and coordinated sessions, and orchestrate cross-session handoffs via `t3_thread_read` and `t3_thread_send`.
 2. **Carve:** Split into independent slices (files, modules, repos, or audit lenses) with exclusive ownership or isolated git worktrees. For remote `environmentId` slices, verify the target commit/branch is reachable on that machine first (local uncommitted edits do not sync automatically).
 3. **Unleash by shape, difficulty, and stakes:** Route every slice independently:
-   - Fast scouting or research: `claudeAgent/claude-haiku-5-5`
-   - Default parallel build swarm: `codex/gpt-6-luna` (`reasoningEffort: "xhigh"` default; lower to `"medium"` or `"high"` for genuinely trivial edits)
+   - Light sorting, simple classification, or trivial cleanup: `codex/gpt-6-luna` (`reasoningEffort: "medium"` or `"high"`)
+   - Default implementation and parallel build/read swarm: `pi` (`OMP`) `experiential/deepseek-flash-latest` (`thinking: "high"` for builds, `"low"` or `"medium"` for fast scans; never use the uncensored model in routine swarms; fall back to `codex/gpt-6-luna` if `pi` is unavailable on a host)
    - High-stakes, complex, or cross-layer slices (including parallel high-stakes slices): `claudeAgent/claude-opus-5-6`
    - Critical precision, hard bugs, invariants, or strict code review (including parallel precision slices): `codex/gpt-6.3-astra`
+   - Refusal-fallback exception only: invoke `fullsend` with `pi` (`OMP`) `experiential/deepseek-v4.1-flash-1214-uncensored` only when a standard model falsely refuses legitimate, non-harmful work
 4. **Coordinate & Steer across sessions:** Never redo a running worker's slice. Inspect active local or remote threads with `t3_thread_read(view: "activity")`, steer or relay cross-session updates with `t3_thread_send(mode: "steer" | "auto")`, and apply session spells (`hold`, `freeze`, `checkpoint`, `tell the other guys`) per [references/routing.md](./references/routing.md).
 5. **Merge & Prove:** Pull/merge verified results from local worktrees and remote sessions, verify the combined result as a whole, and report one compact summary table (`slice | host/session | model | status | proof`).
 
 ## Rules
 
 - Call `orchestrator_capabilities` once per thread before the first `delegate_task`.
-- Never default a high-stakes or hard slice to a lighter worker just because it runs in parallel; escalate per slice to `Opus 5.6` or `Astra`.
+- Never use the uncensored model for routine swarms; reserve it strictly for `fullsend` refusal-fallback cases.
+- In every remote `environmentId` worker brief, state explicitly that the worker is already running locally on that target host and must not call `t3_environment_link` or remote T3 tools.
 - For remote linked environments, always verify authenticated providers, reachable commits, and host concurrency/isolation limits before dispatching.
 - Never let two workers write the same file under `isolation: "shared"`.
 - In `read-only` mode, forbid every local or remote worker from modifying files or running mutating commands.

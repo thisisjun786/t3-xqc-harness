@@ -16,7 +16,7 @@ Let the user talk fast and messy without paying a friction tax. Decode 90 percen
 1. **Strip noise:** Extract `Goal`, `Target`, and `Constraints` from typos, tangents, and raw phrasing. State at most 1 to 2 explicit assumptions only where genuinely ambiguous.
 2. **Adopt the specialist:** Frame the problem in the vocabulary of the discipline that owns it (systems/concurrency engineer, UX hierarchy designer, compiler/type engineer, perf profiler, security auditor, game-feel designer).
 3. **Swap mumbo jumbo:** Replace vague words ("feels laggy", "looks flat", "code is a mess", "make it safe") with exact domain terms (frame-time budget, visual contrast and hierarchy, module boundary isolation, parameterized queries and authz checks) plus checkable done criteria.
-4. **Deliver proportionally:** For translate-only requests, output a 1-line decoded intent, 3 to 5 `"their words" -> good words` bullets, and a ready-to-paste translated prompt. When running inside an execution flow, give a 2-line `Translated as:` header and proceed.
+4. **Deliver proportionally:** Keep specialist terms internally and in worker briefs, but explain the plan back to the user in plain, everyday words (roughly 5-10 lines, zero jargon dump unless the user explicitly asked for a terminology translation). For explicit translate-only requests, output a 1-line decoded intent, 3 to 5 `"their words" -> good words` bullets, and a ready-to-paste translated prompt. When running inside an execution flow, give a 2-line plain summary and proceed.
 
 ## Rules
 

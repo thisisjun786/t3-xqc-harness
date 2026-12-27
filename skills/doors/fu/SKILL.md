@@ -19,13 +19,13 @@ Turn raw, stream-of-consciousness, or bundled prompts into a crystal-clear spec 
 6. When the request is long, bundled, or high-stakes, Call the Skill tool with "readback" to restate every ask and limit as numbered lines so nothing gets dropped.
 7. When code crosses module or function boundaries, Call the Skill tool with "architect" in design-only mode to compare two clean shapes; when habit-kept requirements creep in, Call the Skill tool with "trim".
 8. When the user invokes `fuvs`, Call the Skill tool with "arena" in read-only design-bakeoff mode to generate competing specs or architectures and pick the strongest with cited tradeoffs.
-9. Present the decoded contract (one-sentence core goal, numbered asks, scope lock, verification criteria). Ask at most one concrete question only if a genuine fork survives, paired with your recommendation and reason.
+9. Present the reply in plain, everyday language fit for a non-developer (roughly 10-15 lines by default): lead with a 1-2 line conclusion, list each concrete action or limit once with zero repetition across sections, and keep internal commands, hashes, and developer jargon out of the main text unless asked. Ask at most one concrete question only if a genuine fork survives, paired with your recommendation and reason.
 
 ## Rules
 
 - Read-only: never edit files or start implementation during `fu`, `fusw`, or `fuvs`.
 - Trigger `arena` only when the user explicitly invokes `fuvs` or asks for competing designs.
-- Infer the obvious 90 percent from context; never spam a questionnaire.
+- Keep exact technical terms internally and in worker briefs, but explain outcomes to the user in plain everyday words without repeating the same points under multiple headings.
 - Preserve the user's bold taste and edge; never sand the ask down into safe generic boilerplate.
 - Degrade gracefully: if a primitive is not installed, perform that step inline and note it.
 - Never call `fg` from `fu`. Wait for the user's go-ahead or `fg` to execute.
@@ -36,4 +36,4 @@ Before replying, confirm:
 
 1. Every ask and constraint from the user's message is accounted for with none silently dropped.
 2. Nothing answerable from local files or context was turned into a question.
-3. No files were modified.
+3. No files were modified, and the reply is plain, scannable, and free of repeated sections or unrequested developer jargon.

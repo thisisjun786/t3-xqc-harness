@@ -29,7 +29,7 @@ Every skill follows Paperthin's cross-runtime authoring contract enforced by `np
 
 Any door calls whichever primitives fit the job:
 
-- **Swarm & Arena:** [`swarm`](skills/primitives/swarm/SKILL.md) (stakes-aware T3 routing: `Haiku`, `Luna xhigh`, `Opus`, `Astra`), [`arena`](skills/primitives/arena/SKILL.md)
+- **Swarm & Arena:** [`swarm`](skills/primitives/swarm/SKILL.md) (stakes-aware T3 routing: `DeepSeek` standard default swarm, `Luna` light tasks, `Opus`, `Astra`; `fullsend` uncensored refusal fallback), [`arena`](skills/primitives/arena/SKILL.md)
 - **Engineering Devkit:** [`devkit`](skills/primitives/devkit/SKILL.md) ([24 principles](skills/primitives/devkit/references/principles.md) + [19 T3 playbooks](skills/primitives/devkit/references/playbooks.md)), [`architect`](skills/primitives/architect/SKILL.md), [`tdd`](skills/primitives/tdd/SKILL.md), [`figure-it-out`](skills/primitives/figure-it-out/SKILL.md), [`show-me-your-work`](skills/primitives/show-me-your-work/SKILL.md)
 - **Intent, Framing & Scope:** [`decode`](skills/primitives/decode/SKILL.md), [`sharpen`](skills/primitives/sharpen/SKILL.md), [`reframe`](skills/primitives/reframe/SKILL.md), [`readback`](skills/primitives/readback/SKILL.md), [`aim`](skills/primitives/aim/SKILL.md), [`trim`](skills/primitives/trim/SKILL.md)
 - **Build, Clean & Learn:** [`cook`](skills/primitives/cook/SKILL.md), [`fullsend`](skills/primitives/fullsend/SKILL.md), [`clean-v0`](skills/primitives/clean-v0/SKILL.md), [`debloat`](skills/primitives/debloat/SKILL.md), [`backprop`](skills/primitives/backprop/SKILL.md)

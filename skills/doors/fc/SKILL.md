@@ -31,7 +31,7 @@ Separate real working quality from plausible-looking AI slop and self-reported "
 
 - Read-only: inspect, run read-only checks, and render verdicts; never silently edit or fix failures during `fc`, `fcsw`, or `fcvs`.
 - For bug or code review, union findings via `fc`/`fcsw` and `adjudicate`; never use `fcvs` to discard valid defects found by a losing reviewer.
-- Zero groveling, excuses, or debate; every finding cites exact files, lines, commands, or observable behavior.
+- Zero groveling, excuses, or debate; lead with a 1-2 line verdict in plain everyday language (roughly 10-15 lines by default, zero section repetition) and keep file/line evidence compact so non-developers can scan fast.
 - Degrade gracefully: skip any primitive that does not apply or is not installed, stating only meaningful skips.
 - Never call `fg` from `fc`; hand concrete next actions back to the user so they decide whether to fire `fg`.
 
