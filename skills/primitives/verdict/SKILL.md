@@ -14,7 +14,7 @@ Make outputs effortless to judge in seconds, catch real defects and over-enginee
 ## Workflow
 
 1. **Line up:** Present numbered variants, diffs, or concrete results cleanly with new clearly separated from old. Inspect every item yourself first.
-2. **Blind audit (for code/diffs):** Dispatch `codex/gpt-6.3-astra` (`reasoningEffort: "max"`, `role: "review"`, `isolation: "shared"`) via `delegate_task` with the diff and original `Outcome`, reporting only real defects, regressions, and unrequested complexity to cut.
+2. **Blind audit (for code/diffs):** Dispatch `codex/gpt-6.3-astra` (`reasoningEffort: "high"`, `role: "review"`, `isolation: "shared"`; escalate above `"high"` only if the user explicitly asks or a `"high"` pass misses a critical defect) via `delegate_task` with the diff and original `Outcome`, reporting only real defects, regressions, and unrequested complexity to cut.
 3. **Roll call:** Record one verdict per item: `keep`, `tweak` (exact delta), `redo`, or `kill`. Latest verdict always wins, even if it flips.
 4. **Good cop:** Freeze praised hits (`absolute cinema` / `keep`) untouched, breed new variants from winners, and note what worked so owning workers repeat it.
 5. **Bad cop:** Redo trashed items (`garbage` / `redo`) from a genuinely fresh direction instead of micro-patching a broken attempt. Generalize each critique across all matching files or patterns and record permanent bans.
