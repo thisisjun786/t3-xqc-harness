@@ -1,0 +1,11 @@
+{
+  "name": "t3-xqc-harness",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Four cognitive entry doors (fw, fu, fg, fc) routing xQc and Paperthin-style skills for T3 Code",
+  "license": "MIT",
+  "scripts": {
+    "check": "node scripts/gates/check.cjs",
+    "check:stage1": "node scripts/gates/check.cjs --allow-unshipped"
+  }
+}

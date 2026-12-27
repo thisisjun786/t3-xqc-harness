@@ -1,56 +1,31 @@
 # t3-xqc-harness
 
-Always-on orchestration rules and **4 concise, progressive-disclosure Agent Skills** for **T3 Code** cross-provider multi-agent workflows.
+Four cognitive entry doors (`fw`, `fu`, `fg`, `fc`) routing xQc-style prompting loops and Paperthin-grade verification skills in **T3 Code**.
 
-Designed around the Agent Skills 3-tier loading spec:
-- **Level 1 (Metadata):** Crisp third-person `name` + `description` with non-overlapping `Use when...` boundaries.
-- **Level 2 (`SKILL.md`):** Short, procedural runbooks (<= 40 lines each) with zero filler.
-- **Level 3 (`references/*.md`):** Detailed routing tables, contracts, rubrics, and checklists loaded only on demand.
+## Design
 
-## The 4 Invocable Skills
+- **4 Cognitive Doors (`skills/doors/`):** Remember only `fw`, `fu`, `fg`, and `fc`. Each door selects and calls the relevant internal `xqc-*` skills via the Skill tool and degrades gracefully if any sibling is missing.
+- **Paperthin Authoring Standard:** Every skill ships a 4-section `SKILL.md` (`Goal`, `Workflow`, `Rules`, `Verification`) plus `agents/openai.yaml`, YAML 1.1/1.2-safe quoted descriptions, 150-character `WHEN_WINDOW` triggers, zero `../` cross-folder links, and cycle-checked Skill tool graphs enforced by `npm run check`.
+- **Collision-Free Internal Namespace (`skills/internal/xqc-*`):** Internal skills use the `xqc-` prefix so they coexist cleanly alongside upstream `paperthin` or `xqcstack`.
 
-Call them explicitly when you want a specific mode, or let the always-on rules invoke them automatically:
+## The 4 Doors
 
-| Skill | Invoke (Antigravity·Claude / Codex) | Purpose | Reference |
-| :--- | :--- | :--- | :--- |
-| [`swarm`](skills/swarm/SKILL.md) | `/swarm` (`$swarm`) | Cross-provider parallel delegation (Haiku, Luna, Helium `xhigh`, Opus, Astra), `worktree` isolation, live `activity` steering & `task_cancel`. | [`routing.md`](skills/swarm/references/routing.md) |
-| [`cook`](skills/cook/SKILL.md) | `/cook` (`$cook`) | Bones-first prototyping, small runnable slices, git checkpoints, clean reverts, and anti-overcooking trims. | [`anti-overcook.md`](skills/cook/references/anti-overcook.md) |
-| [`review`](skills/review/SKILL.md) | `/review` (`$review`) | Blind `gpt-6.3-astra (max)` defect/over-engineering audits + `keep`/`tweak`/`redo`/`kill` verdict loops (max 2 rounds). | [`rubric.md`](skills/review/references/rubric.md) |
-| [`spec`](skills/spec/SKILL.md) | `/spec` (`$spec`) | Decode rough/colloquial requests into domain terminology, scope locks, and checkable acceptance criteria. | [`domain-swaps.md`](skills/spec/references/domain-swaps.md) |
+| Door | Role | Read-only | Routes To (`skills/internal/`) |
+| :--- | :--- | :---: | :--- |
+| **[fw](skills/doors/fw/SKILL.md)** | Inspect real source and explain how or why plainly | Yes | `xqc-factchk`, `xqc-macrothink` |
+| **[fu](skills/doors/fu/SKILL.md)** | Decode messy slop into domain terms and locked specs | Yes | `xqc-aim`, `xqc-slop-decode`, `xqc-readback`, `xqc-cut-scope` |
+| **[fg](skills/doors/fg/SKILL.md)** | Cook, swarm across T3 models, and verify delivery | | `xqc-cook`, `xqc-swarm`, `xqc-fullsend`, `xqc-re0`, `xqc-debloat`, `xqc-backprop` |
+| **[fc](skills/doors/fc/SKILL.md)** | Verify real artifacts, run blind reviews and verdicts | Yes | `xqc-verdict`, `xqc-aura`, `xqc-narrate`, `xqc-hate`, `xqc-fresh-eyes`, `xqc-demock`, `xqc-mandela`, `xqc-multithink` |
 
-## Install
-
-### 1. Install the 4 skills
+## Check & Install
 
 ```bash
-git clone https://github.com/thisisjun786/t3-xqc-harness.git
-cd t3-xqc-harness
-./install.sh
+npm run check            # Strict gate: YAML 1.1/1.2, openai.yaml, 4 sections, links, cycles
+./install.sh --dry-run   # Preview installation across local agent runtimes
+./install.sh             # Install doors + internal skills
+./install.sh --uninstall # Remove installed skills
 ```
 
-Installs to `~/.gemini/config/skills`, `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, and `~/.cursor/skills` (if present).
+## Credits & License
 
-```bash
-./install.sh --dry-run
-./install.sh --uninstall
-```
-
-### 2. Add always-on rules (optional, recommended)
-
-Merge [`rules/AGENTS.md`](rules/AGENTS.md) into your global rules (`~/.gemini/config/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.cursor/rules/work-guidelines.mdc`) so the orchestrator routes and supervises automatically even when you don't call a slash command.
-
-## Validate
-
-```bash
-python3 scripts/validate.py
-bash -n install.sh
-./install.sh --dry-run
-```
-
-## Acknowledgements
-
-`cook`, `review`, and `spec` draw inspiration from the MIT-licensed [`lucifertrj/xqcstack`](https://github.com/lucifertrj/xqcstack) workflow concepts, restructured into 4 progressive-disclosure skills tailored for T3 Code.
-
-## License
-
-[MIT](LICENSE)
+MIT. Adapted from and inspired by [`lucifertrj/xqcstack`](https://github.com/lucifertrj/xqcstack) (MIT) and [`LilMGenius/paperthin`](https://github.com/LilMGenius/paperthin) (MIT). See [NOTICE](./NOTICE) and [LICENSE](./LICENSE).

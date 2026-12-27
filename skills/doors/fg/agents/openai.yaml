@@ -1,0 +1,4 @@
+interface:
+  display_name: "fg"
+  short_description: "Execute goals end to end with cook and T3 swarms"
+  default_prompt: "Use $fg to execute this goal to its stopping point and verify the real result."

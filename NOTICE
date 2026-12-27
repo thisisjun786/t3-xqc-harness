@@ -1,0 +1,13 @@
+# Third-Party Notices
+
+This repository adapts workflow concepts and skill authoring patterns from the following MIT-licensed projects:
+
+- **xqcstack** (https://github.com/lucifertrj/xqcstack)
+  - License: MIT
+  - Attribution: lucifertrj
+  - Used as inspiration and source material for xQc prompting loops (`xqc-swarm`, `xqc-cook`, `xqc-verdict`, `xqc-aura`, `xqc-narrate`, `xqc-slop-decode`).
+
+- **paperthin** (https://github.com/LilMGenius/paperthin)
+  - License: MIT
+  - Attribution: Bran Lee (LilMGenius)
+  - Used for skill authoring conventions (4-section `SKILL.md` anatomy, `agents/openai.yaml` pairing, `WHEN_WINDOW` trigger discipline, `Call the Skill tool` dependency convention, cycle/link gates) and source material for verification/refinement skills (`xqc-factchk`, `xqc-macrothink`, `xqc-readback`, `xqc-aim`, `xqc-cut-scope`, `xqc-fullsend`, `xqc-re0`, `xqc-debloat`, `xqc-backprop`, `xqc-hate`, `xqc-fresh-eyes`, `xqc-demock`, `xqc-mandela`, `xqc-multithink`).

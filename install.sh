@@ -3,22 +3,6 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-SKILLS=(
-  "swarm"
-  "cook"
-  "review"
-  "spec"
-)
-
-LEGACY_SKILLS=(
-  "t3-swarm-playbook"
-  "t3-neon-swarm"
-  "cook-mode"
-  "good-cop-bad-cop"
-  "translator"
-  "swarm-everything-ultra-mode"
-)
-
 TARGET_DIRS=(
   "$HOME/.gemini/config/skills"
   "$HOME/.claude/skills"
@@ -40,7 +24,7 @@ for arg in "$@"; do
     -h|--help)
       cat <<EOF
 Usage: $(basename "$0") [--dry-run | --uninstall]
-Installs the 4 concise t3-xqc-harness skills (${SKILLS[*]}) across local agent runtimes.
+Installs all skills under skills/doors/ and skills/internal/ across local agent runtimes.
 EOF
       exit 0
       ;;
@@ -51,10 +35,26 @@ EOF
   esac
 done
 
+SKILL_PATHS=()
+for group in doors internal; do
+  group_dir="$SCRIPT_DIR/skills/$group"
+  [[ -d "$group_dir" ]] || continue
+  for skill_dir in "$group_dir"/*; do
+    [[ -f "$skill_dir/SKILL.md" ]] || continue
+    SKILL_PATHS+=("$skill_dir")
+  done
+done
+
+if [[ ${#SKILL_PATHS[@]} -eq 0 ]]; then
+  echo "No skills found under $SCRIPT_DIR/skills" >&2
+  exit 1
+fi
+
 if $UNINSTALL; then
   for dir in "${TARGET_DIRS[@]}"; do
-    for skill in "${SKILLS[@]}" "${LEGACY_SKILLS[@]}"; do
-      dest="$dir/$skill"
+    for src in "${SKILL_PATHS[@]}"; do
+      name="$(basename "$src")"
+      dest="$dir/$name"
       if [[ -e "$dest" || -L "$dest" ]]; then
         if $DRY_RUN; then
           echo "[dry-run] rm -rf $dest"
@@ -68,42 +68,23 @@ if $UNINSTALL; then
   exit 0
 fi
 
-for skill in "${SKILLS[@]}"; do
-  src="$SCRIPT_DIR/skills/$skill"
-  if [[ ! -d "$src" ]]; then
-    echo "Missing skill source: $src" >&2
-    exit 1
-  fi
-done
-
 for dir in "${TARGET_DIRS[@]}"; do
   if $DRY_RUN; then
     echo "[dry-run] mkdir -p $dir"
   else
     mkdir -p "$dir"
   fi
-  for old in "${LEGACY_SKILLS[@]}"; do
-    old_dest="$dir/$old"
-    if [[ -e "$old_dest" || -L "$old_dest" ]]; then
-      if $DRY_RUN; then
-        echo "[dry-run] rm -rf $old_dest"
-      else
-        rm -rf "$old_dest"
-        echo "Cleaned legacy $old_dest"
-      fi
-    fi
-  done
-  for skill in "${SKILLS[@]}"; do
-    src="$SCRIPT_DIR/skills/$skill"
-    dest="$dir/$skill"
+  for src in "${SKILL_PATHS[@]}"; do
+    name="$(basename "$src")"
+    dest="$dir/$name"
     if $DRY_RUN; then
       echo "[dry-run] cp -R $src -> $dest"
     else
       rm -rf "$dest"
       cp -R "$src" "$dest"
-      echo "Installed $skill -> $dest"
+      echo "Installed $name -> $dest"
     fi
   done
 done
 
-echo "Done. Installed ${#SKILLS[@]} skills across ${#TARGET_DIRS[@]} runtimes."
+echo "Done. Installed ${#SKILL_PATHS[@]} skills across ${#TARGET_DIRS[@]} runtimes."

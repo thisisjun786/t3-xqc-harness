@@ -1,0 +1,4 @@
+interface:
+  display_name: "fu"
+  short_description: "Decode messy intent into a sharp spec, read-only"
+  default_prompt: "Use $fu to decode my intent into a sharp spec and checkable criteria without editing."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "fc"
+  short_description: "Verify real output and run brutal reviews, read-only"
+  default_prompt: "Use $fc to inspect the real output and give blunt evidence-backed verdicts."
