@@ -20,6 +20,10 @@ This repository adapts workflow concepts, skills, principles, playbooks, and scr
 - Copyright (c) 2026 Lauren Tan
 - Adapted for T3 Code into: `sharpen`, `reframe`, `why`, `teach`, `architect`, `tdd`, `figure-it-out`, `show-me-your-work`, `blast-radius`, `interrogate`, `benchmark-checklist`, and `devkit` (24 engineering principles and 19 T3-adapted playbooks).
 
+## External dependencies (not vendored)
+
+- [`morluto/rea`](https://github.com/morluto/rea) (MIT): the `reverse-engineer-anything` skill and REA tools are installed separately via `npx rea-agents@latest setup`. The `fre` primitive depends on them and does not copy their files.
+
 ---
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of each of the above MIT-licensed works and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the following conditions: the above copyright notices and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

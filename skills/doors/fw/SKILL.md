@@ -7,13 +7,13 @@ Inspect the real source first and explain how it works, why it failed, or why a 
 
 ## Goal
 
-Give the user a fast, blunt, evidence-backed explanation without guessing from memory, summaries, or assumptions. `fw` is strictly read-only and uses local parallel read-only scouts by default whenever investigation spans multiple areas. `fwsw` escalates to multi-session and linked-machine parallel investigation; `fwvs` runs competing root-cause hypotheses in blind arena mode when the cause is unclear.
+Give the user a fast, blunt, evidence-backed explanation without guessing from memory, summaries, or assumptions. `fw` is strictly read-only and uses local parallel read-only scouts by default whenever investigation spans multiple areas. `fwsw` runs control-tower multi-session read-only investigation per domain (with remote dispatch when needed); `fwvs` runs competing root-cause hypotheses in blind arena mode when the cause is unclear.
 
 ## Workflow
 
 1. Identify the exact artifact, bug, system, or decision the user asked about.
 2. When the user invokes `fwvs`, Call the Skill tool with "arena" in read-only hypothesis mode so independent models compete to prove the root cause with real evidence.
-3. When the user invokes `fwsw`, Call the Skill tool with "swarm" in Tier 2 multi-session and linked-machine read-only mode. When plain `fw` spans many files or systems, Call the Skill tool with "swarm" in Tier 1 local read-only mode.
+3. When the user invokes `fwsw`, Call the Skill tool with "swarm" in Tier 2 control-tower multi-session read-only mode (opening dedicated read-only sessions per domain/area and using remote hosts only when justified). When plain `fw` spans many files or systems, Call the Skill tool with "swarm" in Tier 1 local read-only mode.
 4. Otherwise read the real source directly (code, logs, git history, configs, or docs).
 5. Pick specialized investigation primitives when they fit:
    - Motivation or history ("why was this built this way?"): Call the Skill tool with "why".
@@ -22,6 +22,7 @@ Give the user a fast, blunt, evidence-backed explanation without guessing from m
    - Hidden downstream breakage ("what could this break?"): Call the Skill tool with "blast-radius".
    - Two-sided factual claim verification: Call the Skill tool with "factcheck".
    - Unframed multiple perspectives without leading the witness: Call the Skill tool with "multiview".
+   - Understanding an app, game, binary, firmware, or shipped artifact, or producing a reference report or design doc from one: Call the Skill tool with "fre" (read-only, uncensored lane, depends on the installed REA skill).
 6. Explain plainly like one human talking to a non-developer: lead with a 1-2 line direct answer, keep default replies to roughly 10-15 lines, swap developer jargon for everyday words, avoid raw commands or log dumps in the main text, and tuck file links into a short reference line only when helpful. Separate verified facts from inference or unverified items.
 
 ## Rules

@@ -7,13 +7,13 @@ Open the real output, audit it cold with zero self-deception, and return blunt e
 
 ## Goal
 
-Separate real working quality from plausible-looking AI slop and self-reported "done" claims. Plain `fc` already runs local parallel audit lenses when multiple checks apply. `fcsw` escalates to multi-session and linked-machine parallel verification; `fcvs` runs blind A-vs-B comparison judging on existing candidates.
+Separate real working quality from plausible-looking AI slop and self-reported "done" claims. Plain `fc` already runs local parallel audit lenses when multiple checks apply. `fcsw` runs control-tower multi-session read-only verification per domain or PR (with remote dispatch when needed); `fcvs` runs blind A-vs-B comparison judging on existing candidates.
 
 ## Workflow
 
 1. Open the actual artifacts, diffs, logs, or running outputs directly; never trust an earlier summary or "it compiles" claim.
 2. When the user invokes `fcvs` to judge competing existing variants or proposals side by side, Call the Skill tool with "arena" in read-only judging mode under neutral labels.
-3. When the user invokes `fcsw`, Call the Skill tool with "swarm" in Tier 2 multi-session and linked-machine read-only mode. When plain `fc` runs multiple independent checks (defects, mocks, eval leakage, cold read, aura), Call the Skill tool with "swarm" in Tier 1 local read-only mode.
+3. When the user invokes `fcsw`, Call the Skill tool with "swarm" in Tier 2 control-tower multi-session read-only mode (opening dedicated read-only audit sessions per domain/PR and using remote hosts only when justified). When plain `fc` runs multiple independent checks (defects, mocks, eval leakage, cold read, aura), Call the Skill tool with "swarm" in Tier 1 local read-only mode.
 4. For progress checks, compare real state against open asks and list what is verified done, what is still open, and any mismatched report.
 5. Pick specialized audit primitives that fit the target:
    - Diff verdicts, numbered variants, or blunt user feedback (`absolute cinema`, `garbage`, `you fell off`): Call the Skill tool with "verdict".
@@ -26,6 +26,7 @@ Separate real working quality from plausible-looking AI slop and self-reported "
    - Zero-context handoff check and fake/fallback scan: Call the Skill tool twice, for "coldread" and "demock".
    - Weighing multiple independent model reviews strictly by cited evidence: Call the Skill tool with "adjudicate".
    - Auditing against engineering principles when relevant: Call the Skill tool with "devkit".
+   - Auditing or verifying claims about an app, game, binary, firmware, or shipped artifact, or checking a reference report or design doc against the real artifact: Call the Skill tool with "fre" (read-only, uncensored lane, depends on the installed REA skill).
 
 ## Rules
 

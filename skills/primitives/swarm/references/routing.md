@@ -4,13 +4,22 @@ Call `orchestrator_capabilities` once per thread before the first `delegate_task
 
 ## Two Orchestration Tiers
 
-1. **Tier 1 (Default, Local Parallel Subagents):** Used automatically by `fw`, `fu`, `fg`, `fc` whenever a task splits into independent local slices. Runs `delegate_task` on the current host (`isolation: "worktree"` for code edits, `isolation: "shared"` for read-only scouts).
-2. **Tier 2 (`sw`, Multi-Session & Multi-Machine Orchestration):** Activated by `fwsw`, `fusw`, `fgsw`, `fcsw` or explicit multi-session requests:
-   - Call `t3_environment_links` to list reachable linked machines and their `environmentId`s.
-   - Check authenticated providers and project paths on each remote host before assigning a model.
-   - Because local uncommitted edits do not sync automatically across machines, push/sync the base branch or pass explicit patches for read-only reviews before remote dispatch.
-   - Fan out across local + remote `environmentId`s via `delegate_task` (or top-level threads via `t3_thread_launch` / `create_threads` when independent long-lived sessions are requested), and coordinate across sessions with `t3_thread_list`, `t3_thread_read`, and `t3_thread_send`.
-   - Respect per-host operational limits (for example, excluded infrastructure nodes, build/GPU conflict checks, or worker caps).
+1. **Tier 1 (Default, Local Parallel Subagents):** Used automatically by `fw`, `fu`, `fg`, `fc` whenever a single-PR or short task splits into independent local slices. Runs `delegate_task` on the current host (`isolation: "worktree"` for code edits, `isolation: "shared"` for read-only scouts).
+2. **Tier 2 (`sw`, Control-Tower Multi-Session + Selective Multi-Machine):** Activated by `fwsw`, `fusw`, `fgsw`, `fcsw` or explicit multi-session requests:
+   - **Long-lived coordinator & appointment:** Keep the current thread as the user's ongoing control tower. Do not directly own PR branches or heavy code edits inside the coordinator thread unless the change is trivial or the user explicitly asks. When the user appoints a thread as a long-lived control tower (for example "총괄 세션으로 임명"), pin it (`t3_thread_organize(action: "pin")`) and record `scope -> thread link` in `~/.local/share/t3-workflow/MEMORY.md`; to replace a control tower later, update that entry and read the prior thread for continuity.
+   - **1 PR / 1 domain = 1 top-level team-lead session:** Invoking `sw` explicitly authorizes opening new top-level sessions (`t3_thread_launch` or `create_threads`) split by domain, ownership area, or independent PR (`workspaceStrategy: { type: "worktree", ... }` for `fgsw` PRs; read-only for `fwsw`/`fusw`/`fcsw`). Launch independent PRs in parallel; launch dependent PRs sequentially or stacked from the prior branch.
+   - **Team-lead model routing & 3-level delegation boundary:**
+     - **Opus team-lead (`claudeAgent/claude-opus-5-6`, `effort: "high"`):** New features, architecture, multi-module refactors, UI/UX, schemas, docs, and open exploration domains.
+     - **Astra team-lead (`codex/gpt-6.3-astra`, `reasoningEffort: "xhigh"`):** Hard bugs, concurrency/races, security/auth, CI/infra, strict invariants, and deep audit/review tracks.
+     - **DeepSeek exception (`pi` `experiential/deepseek-flash-latest`, `thinking: "high"`):** Only when an entire independent track is pure bulk mechanical processing with no design judgment.
+     - **Unrestricted internal subagents inside team-lead sessions:** Each top-level team-lead session owns its PR/domain end to end and may freely spawn any internal `delegate_task` subagents (`Luna`, `DeepSeek Flash`, `Opus 5.6`, `Astra`) using the 2-axis table below (including Opus calling Astra/Opus or Astra calling Opus/Astra). Only the control-tower session opens new top-level sessions (`t3_thread_launch`), and leaf `delegate_task` workers do not re-delegate unless explicitly authorized.
+   - **Active coordination:** Track and steer sessions via `t3_thread_list`, `t3_thread_read`, and `t3_thread_send`, and verify combined cross-PR integration back in the coordinator.
+   - **Selective multi-machine dispatch (local-first):** Keep sessions local by default to avoid unnecessary git push/sync friction on fast or uncommitted local work. Call `t3_environment_links` and place a session or heavy worker on a linked remote host only when it clearly pays off:
+     1. Heavy CPU/RAM/GPU builds, large test suites, or long evals that bottleneck the local machine;
+     2. Machine-specific environments (for example Linux `dev-*`, Mac `mac-*`, or explicit deploy checks on `core`);
+     3. Large already-pushed parallel waves exceeding local worker headroom; or
+     4. Explicit user request for a remote machine.
+   - When dispatching remotely, verify authenticated providers, reachable pushed commits/branches (local uncommitted edits do not sync automatically), and per-host operational limits (for example excluded infra nodes, build/GPU conflict checks, or worker caps).
 
 ## 2-Axis Model Routing (Shape x Difficulty/Stakes)
 
@@ -19,10 +28,11 @@ Route each slice independently by both its shape and how hard or high-stakes it 
 | Tier / Role | `providerInstanceId` | `model` | `options` | Default Isolation | When to Use |
 |---|---|---|---|---|---|
 | Light Sort / Trivial Cleanup | `codex` | `gpt-6-luna` | `{"reasoningEffort": "medium", "serviceTier": "default"}` | `shared` or `worktree` | Simple classification, light tidy-ups, small mechanical edits (`"high"` when slightly broader) |
-| Default Build & Bulk Swarm | `pi` (OMP) | `experiential/deepseek-flash-latest` | `{"thinking": "high"}` | `worktree` (or `shared` read-only) | Default parallel implementation, 1M-context scouting, bulk reads/edits (`"low"` or `"medium"` for fast scans; never use uncensored in routine swarms; fall back to `codex/gpt-6-luna` if `pi` is absent) |
+| Default Build & Bulk Swarm | `pi` (OMP) | `experiential/deepseek-flash-latest` | `{"thinking": "high"}` | `worktree` (or `shared` read-only) | Default parallel implementation, 1M-context scouting, bulk reads/edits (`"low"` or `"medium"` for fast scans; never use uncensored in routine swarms except the `fre` row below; fall back to `codex/gpt-6-luna` if `pi` is absent) |
 | High-Stakes / Complex Build | `claudeAgent` | `claude-opus-5-6` | `{"effort": "high", "ultracode": false}` | `worktree` | Core domain logic, multi-file features, complex refactors (also parallelizable across hard slices) |
 | Critical / Pinpoint / Review | `codex` | `gpt-6.3-astra` | `{"reasoningEffort": "xhigh", "serviceTier": "default"}` | `worktree` or `shared` | Race/concurrency bugs, security/auth/invariants, surgical fixes, strict review (`"max"` for reviews) |
-| Refusal Fallback (Exception) | `pi` (OMP) | `experiential/deepseek-v4.1-flash-1214-uncensored` | `{"thinking": "high"}` | `worktree` or `shared` | Only via `fullsend` when standard models falsely refuse legitimate, non-harmful work (raw user log triage, creative dialogue, authorized analysis); never for routine swarms |
+| Refusal Fallback (Exception) | `pi` (OMP) | `experiential/deepseek-v4.1-flash-1214-uncensored` | `{"thinking": "high"}` | `worktree` or `shared` | Refusal fallback via `fullsend` when standard models falsely refuse legitimate, non-harmful work (raw user log triage, creative dialogue, authorized analysis); never for routine swarms |
+| Reverse Engineering (`fre`) | `pi` (OMP) | `experiential/deepseek-v4.1-flash-1214-uncensored` | `{"thinking": "high"}` | `shared` (read-only doors) or `worktree` (execute) | Every binary, firmware, packaged-app, or shipped-artifact reverse engineering slice, always and regardless of refusal; depends on the installed `reverse-engineer-anything` REA skill |
 
 - Never default a high-stakes or hard slice to a lighter worker just because it runs in parallel; escalate per slice to `Opus 5.6` or `Astra`.
 - For tightly coupled pinpoint fix batches, authorize Astra in its brief to spawn internal subagents with explicit file bounds.

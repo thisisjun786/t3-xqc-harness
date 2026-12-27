@@ -7,7 +7,7 @@ Execute the agreed goal to its stated stopping point at full strength using xQc 
 
 ## Goal
 
-Drive a task from intent to verified artifact without forcing the user to micromanage models or steps. Plain `fg` already runs local cross-provider parallel subagent orchestration by default for multi-slice work (`DeepSeek` standard default build swarm, `Luna` light sorting/cleanup, `Opus` hard/high-stakes builds, `Astra` pinpoint fixes, and `fullsend` uncensored fallback only when a standard model falsely refuses valid work). `fgsw` escalates to multi-session and linked-machine orchestration across remote environments; `fgvs` runs opt-in isolated `worktree` bakeoffs.
+Drive a task from intent to verified artifact without forcing the user to micromanage models or steps. Plain `fg` already runs local cross-provider parallel subagent orchestration by default for multi-slice work (`DeepSeek` standard default build swarm, `Luna` light sorting/cleanup, `Opus` hard/high-stakes builds, `Astra` pinpoint fixes, and `fullsend` uncensored fallback only when a standard model falsely refuses valid work). `fgsw` keeps this thread as a long-lived control tower and opens dedicated top-level sessions per domain or independent PR (escalating to remote machines only when compute or environment fit justifies it); `fgvs` runs opt-in isolated `worktree` bakeoffs.
 
 ## Workflow
 
@@ -17,18 +17,19 @@ Drive a task from intent to verified artifact without forcing the user to microm
 4. Before writing code across function or module boundaries, Call the Skill tool with "architect"; for cheap, clear bug repro paths, Call the Skill tool with "tdd".
 5. When the user invokes `fgvs` or asks for a blind implementation bakeoff on an isolated, reversible problem, Call the Skill tool with "arena" in isolated worktree mode to run competing candidates, judge on evidence, and land only the winner.
 6. When building a feature, prototype, or fast iteration, Call the Skill tool with "cook" to lock the one-sentence core loop, build bones first, and cut overcooking.
-7. When the user invokes `fgsw`, Call the Skill tool with "swarm" in Tier 2 multi-session and linked-machine execute mode. When plain `fg` splits into independent slices or benefits from specialized models, Call the Skill tool with "swarm" in Tier 1 local execute mode.
+7. When the user invokes `fgsw`, Call the Skill tool with "swarm" in Tier 2 control-tower multi-session execute mode (keeping this thread as the coordinator, opening dedicated `Opus 5.6` or `Astra` top-level sessions per domain/independent PR with isolated worktrees, and escalating to remote machines only when justified). When plain `fg` splits into independent slices or benefits from specialized models, Call the Skill tool with "swarm" in Tier 1 local execute mode.
 8. When risk-adjacent work is about to be hedged, softened, or watered down unnecessarily, Call the Skill tool with "fullsend" to keep valid work at full strength.
-9. After landing substantial edits or messy patches, Call the Skill tool twice, for "clean-v0" and "debloat", so the result reads as a clean v0 with zero dead scaffolding.
-10. When a user correction revealed a recurring pattern worth encoding, Call the Skill tool with "backprop" to carry the lesson back into durable rules or docs.
-11. Verify the final real artifact directly (run tests, inspect actual output/diff) before reporting in plain, concise everyday language what changed, what passed, and any unverified gaps (roughly 10-15 lines by default, hiding raw commands or jargon unless asked).
+9. When the goal is a reference report, design doc, or reimplemented feature derived from an installed app, game, binary, firmware, or shipped artifact, Call the Skill tool with "fre" so every slice runs on the uncensored lane through the installed REA skill and the deliverable cites its evidence.
+10. After landing substantial edits or messy patches, Call the Skill tool twice, for "clean-v0" and "debloat", so the result reads as a clean v0 with zero dead scaffolding.
+11. When a user correction revealed a recurring pattern worth encoding, Call the Skill tool with "backprop" to carry the lesson back into durable rules or docs.
+12. Verify the final real artifact directly (run tests, inspect actual output/diff) before reporting in plain, concise everyday language what changed, what passed, and any unverified gaps (roughly 10-15 lines by default, hiding raw commands or jargon unless asked).
 
 ## Rules
 
 - Trigger `arena` only when the user explicitly invokes `fgvs` or asks for a bakeoff; never waste duplicate builds on routine work, and never run `fgvs` on shared external side effects (live DB writes, deploys, paid external calls).
 - Respect explicit scope and stopping points; never push, deploy, or perform irreversible external actions without approval.
 - Never claim completion from a subagent report alone; inspect the actual diff and run real verification.
-- Delegated child workers stay inside their assigned slice and do not re-delegate unless explicitly authorized in their brief.
+- Leaf `delegate_task` child workers stay inside their assigned slice and do not re-delegate unless explicitly authorized in their brief; top-level team-lead sessions opened under `fgsw` may freely run internal `delegate_task` subagents inside their own PR/domain scope but do not open new top-level sessions.
 - Degrade gracefully: if a primitive is not installed, execute the core behavior directly and note any skipped skill.
 - Never call `fw`, `fu`, or `fc` as recursive entry doors from `fg`.
 

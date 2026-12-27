@@ -12,5 +12,6 @@ Every skill under `skills/` is either **model-invoked** (default) or **user-invo
 - Express operative dependencies as an explicit Skill tool call: `Call the Skill tool with "xqc-cook"`.
 - Never link across skill folders with relative paths (`../other-skill/...`). Each skill must stay self-contained when installed alone.
 - When calling two skills in one step, state two separate calls (`Call the Skill tool twice, for "xqc-demock" and "xqc-mandela"`).
-- Never form a call cycle across `## Workflow` sections. Boundary mentions ("do not call X here") belong under `## Rules`, not `## Workflow`.
+- Never form a call cycle across `## Workflow` sections. Boundary mentions ("do not call X here") belong under `## Rules`, not under `## Workflow`.
+- External skill dependencies: an externally installed skill (installed by its own installer, not shipped here) is declared in the caller frontmatter as `metadata: "requires=<kebab-name>"` and called with the normal `Call the Skill tool with "<name>"` phrasing. The gate accepts declared external targets and rejects undeclared ones. The caller must degrade gracefully when the dependency is absent.
 - Doors (`fw`, `fu`, `fg`, `fc`) degrade gracefully: if an internal `xqc-*` skill is not installed, skip it and state what was skipped rather than failing.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "fre"
+  short_description: "Reverse engineering via REA on the uncensored lane"
+  default_prompt: "Use $fre to reverse engineer this binary with REA on the uncensored lane."

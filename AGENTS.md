@@ -1,13 +1,13 @@
 # t3-xqc-harness Authoring Guide
 
-This repository pairs four cognitive entry doors (`fw`, `fu`, `fg`, `fc`, each supporting `sw` parallel swarm and `vs` opt-in blind arena suffixes) with 33 shared, door-agnostic primitives adapted from `xqcstack`, `paperthin`, and Lauren Tan's `pstack` for T3 Code.
+This repository pairs four cognitive entry doors (`fw`, `fu`, `fg`, `fc`, each supporting `sw` parallel swarm and `vs` opt-in blind arena suffixes) with 34 shared, door-agnostic primitives adapted from `xqcstack`, `paperthin`, and Lauren Tan's `pstack` for T3 Code.
 
 ## Layout
 
 ```text
 skills/
 ├── doors/        4 cognitive entry points (fw, fu, fg, fc)
-└── primitives/   33 shared skills callable by any door in a DAG (including devkit with 24 principles + 19 playbooks)
+└── primitives/   34 shared skills callable by any door in a DAG (including devkit with 24 principles + 19 playbooks)
 ```
 
 Every skill directory contains:
@@ -39,6 +39,7 @@ Rules enforced by `npm run check`:
 4. Every skill ships `agents/openai.yaml` with `display_name === name`, `short_description` of 25 to 64 characters, `default_prompt` containing `$<name>`, and `policy.allow_implicit_invocation: false` paired 1:1 with `disable-model-invocation: true`.
 5. Every `SKILL.md` contains `## Goal`, `## Workflow`, `## Rules`, and `## Verification`, with no `../` links, no `[TODO:` placeholders, and no em dashes.
 6. Calls across `## Workflow` form an acyclic graph and never target a user-invoked skill or an unshipped skill.
+7. Skills may depend on externally installed skills declared in frontmatter as `metadata: "requires=<kebab-name>"` (for example `fre` requires REA's `reverse-engineer-anything`). The gate accepts declared external call targets, never undeclared ones; skills still never copy or relative-link another folder, and must degrade gracefully when the dependency is absent.
 
 ## Attribution
 

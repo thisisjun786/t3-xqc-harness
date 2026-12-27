@@ -1,13 +1,13 @@
 # t3-xqc-harness
 
-Four cognitive entry doors (`fw`, `fu`, `fg`, `fc`, each supporting `sw` parallel swarm and `vs` opt-in blind arena suffixes) routing **33 shared primitives** combining **xQc prompting loops**, **Paperthin verification skills**, and **Lauren Tan's pstack engineering kit** (24 principles + 19 T3-adapted playbooks) in **T3 Code**.
+Four cognitive entry doors (`fw`, `fu`, `fg`, `fc`, each supporting `sw` parallel swarm and `vs` opt-in blind arena suffixes) routing **34 shared primitives** combining **xQc prompting loops**, **Paperthin verification skills**, and **Lauren Tan's pstack engineering kit** (24 principles + 19 T3-adapted playbooks) in **T3 Code**.
 
 ## Architecture
 
 ```text
 skills/
 ├── doors/        fw · fu · fg · fc   (4 entry points, supporting sw and vs suffixes)
-└── primitives/   33 shared, door-agnostic skills called via the Skill tool (acyclic DAG)
+└── primitives/   34 shared, door-agnostic skills called via the Skill tool (acyclic DAG)
                   └── devkit/references/{principles.md, principles/*.md, playbooks.md, playbooks/*.md}
 ```
 
@@ -25,11 +25,11 @@ Every skill follows Paperthin's cross-runtime authoring contract enforced by `np
 | **[fg](skills/doors/fg/SKILL.md)** | `fgsw`, `fgvs` | Cook, apply devkit playbooks, swarm across T3 models, verify delivery | |
 | **[fc](skills/doors/fc/SKILL.md)** | `fcsw`, `fcvs` | Verify real artifacts, interrogate with repros, run blunt verdicts | Yes |
 
-## The 33 Shared Primitives (`skills/primitives/`)
+## The 34 Shared Primitives (`skills/primitives/`)
 
 Any door calls whichever primitives fit the job:
 
-- **Swarm & Arena:** [`swarm`](skills/primitives/swarm/SKILL.md) (stakes-aware T3 routing: `DeepSeek` standard default swarm, `Luna` light tasks, `Opus`, `Astra`; `fullsend` uncensored refusal fallback), [`arena`](skills/primitives/arena/SKILL.md)
+- **Swarm & Arena:** [`swarm`](skills/primitives/swarm/SKILL.md) (stakes-aware T3 routing: `DeepSeek` standard default swarm, `Luna` light tasks, `Opus`, `Astra`; `fullsend` uncensored refusal fallback), [`fre`](skills/primitives/fre/SKILL.md) (reference reports, design docs, and reimplementations derived from an app, game, binary, or shipped artifact, always on the uncensored lane; depends on the externally installed REA `reverse-engineer-anything` skill), [`arena`](skills/primitives/arena/SKILL.md)
 - **Engineering Devkit:** [`devkit`](skills/primitives/devkit/SKILL.md) ([24 principles](skills/primitives/devkit/references/principles.md) + [19 T3 playbooks](skills/primitives/devkit/references/playbooks.md)), [`architect`](skills/primitives/architect/SKILL.md), [`tdd`](skills/primitives/tdd/SKILL.md), [`figure-it-out`](skills/primitives/figure-it-out/SKILL.md), [`show-me-your-work`](skills/primitives/show-me-your-work/SKILL.md)
 - **Intent, Framing & Scope:** [`decode`](skills/primitives/decode/SKILL.md), [`sharpen`](skills/primitives/sharpen/SKILL.md), [`reframe`](skills/primitives/reframe/SKILL.md), [`readback`](skills/primitives/readback/SKILL.md), [`aim`](skills/primitives/aim/SKILL.md), [`trim`](skills/primitives/trim/SKILL.md)
 - **Build, Clean & Learn:** [`cook`](skills/primitives/cook/SKILL.md), [`fullsend`](skills/primitives/fullsend/SKILL.md), [`clean-v0`](skills/primitives/clean-v0/SKILL.md), [`debloat`](skills/primitives/debloat/SKILL.md), [`backprop`](skills/primitives/backprop/SKILL.md)
@@ -38,12 +38,13 @@ Any door calls whichever primitives fit the job:
 ## Check & Install
 
 ```bash
-npm run check            # Strict gate across all 37 skills
-./install.sh --dry-run   # Preview install across local runtimes
-./install.sh             # Install doors + primitives
-./install.sh --uninstall # Remove installed skills
+npm run check              # Strict gate across all 38 skills
+./install.sh --dry-run     # Preview install across local runtimes
+./install.sh               # Install doors + primitives
+./install.sh --uninstall   # Remove installed skills
+npx rea-agents@latest setup # Install the external REA dependency (reverse-engineer-anything + tools) used by fre
 ```
 
 ## Credits & License
 
-MIT. Adapted from [`lucifertrj/xqcstack`](https://github.com/lucifertrj/xqcstack) (MIT), [`LilMGenius/paperthin`](https://github.com/LilMGenius/paperthin) (MIT), and Lauren Tan's [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (MIT). See [NOTICE](./NOTICE) and [LICENSE](./LICENSE).
+MIT. Adapted from [`lucifertrj/xqcstack`](https://github.com/lucifertrj/xqcstack) (MIT), [`LilMGenius/paperthin`](https://github.com/LilMGenius/paperthin) (MIT), and Lauren Tan's [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (MIT). The `fre` primitive depends on the externally installed [`morluto/rea`](https://github.com/morluto/rea) skill (MIT, not vendored here). See [NOTICE](./NOTICE) and [LICENSE](./LICENSE).

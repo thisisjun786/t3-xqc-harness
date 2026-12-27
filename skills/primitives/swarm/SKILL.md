@@ -5,34 +5,35 @@ description: "Use when splitting work into parallel T3 Code cross-provider agent
 
 > "When I say swarm it, it means sub agents out the wazoo. Bang, bang, bang. Everybody's in line."
 
-Run two-tier T3 Code orchestration: default local cross-provider subagent swarms on the current machine, and full multi-session plus linked-machine orchestration when `sw` is invoked.
+Run two-tier T3 Code orchestration: default local cross-provider subagent swarms inside the current session, and control-tower multi-session orchestration (with selective remote dispatch) when `sw` is invoked.
 
 ## Goal
 
-Act as the single coordinator ("the main guy") so parallel work never grinds sequentially in one thread. In default mode, parallelize cleanly on the local machine via `delegate_task`. In `sw` mode (`fwsw`, `fusw`, `fgsw`, `fcsw`), actively harness linked remote environments (`t3_environment_links`) and multi-session coordination (`t3_thread_list`, `t3_thread_read`, `t3_thread_send`, and top-level thread launches when multi-session orchestration is requested) across machines and accounts.
+Act as the single coordinator ("the main guy") so parallel work never grinds sequentially in one thread. In default mode, parallelize cleanly on the local machine via `delegate_task` for slices inside the current task or PR. In `sw` mode (`fwsw`, `fusw`, `fgsw`, `fcsw`), keep this thread as a long-lived control tower that avoids directly owning PR edits itself, open dedicated top-level sessions (`t3_thread_launch` / `create_threads`) per domain, ownership area, or independent PR, coordinate them via `t3_thread_list`, `t3_thread_read`, and `t3_thread_send`, and escalate to linked remote environments (`t3_environment_links`) only when remote compute or environment fit genuinely pays off.
 
-Read [references/routing.md](./references/routing.md) for 2-axis stakes-based model routing, multi-machine sync steps, worker brief contracts, and session control spells.
+Read [references/routing.md](./references/routing.md) for 2-axis stakes-based model routing, control-tower multi-session rules, selective multi-machine dispatch, worker brief contracts, and session control spells.
 
 ## Workflow
 
 1. **Choose tier and mode:**
-   - **Mode:** strict `read-only` (`fw`/`fu`/`fc` and their `sw` forms, zero edits) vs `execute` (`fg`/`fgsw`, `isolation: "worktree"` for code edits).
-   - **Tier 1 (Default, no `sw`):** Local cross-provider parallel `delegate_task` waves on the current host.
-   - **Tier 2 (`sw`, Multi-Session & Multi-Machine):** Inspect `t3_environment_links` and remote projects, actively fan out work across available linked remote environments and coordinated sessions, and orchestrate cross-session handoffs via `t3_thread_read` and `t3_thread_send`.
-2. **Carve:** Split into independent slices (files, modules, repos, or audit lenses) with exclusive ownership or isolated git worktrees. For remote `environmentId` slices, verify the target commit/branch is reachable on that machine first (local uncommitted edits do not sync automatically).
+   - **Mode:** strict `read-only` (`fw`/`fu`/`fc` and their `sw` forms, zero edits) vs `execute` (`fg`/`fgsw`, isolated worktrees for code edits).
+   - **Tier 1 (Default, no `sw`):** Local cross-provider parallel `delegate_task` waves on the current host for slices belonging to the current session or a single PR.
+   - **Tier 2 (`sw`, Control-Tower Multi-Session + Selective Multi-Machine):** Keep this thread as the long-lived coordinator (do not directly own PR branches or heavy edits here unless trivial or asked). When appointed as a long-lived control tower, pin this thread (`t3_thread_organize(action: "pin")`) and register `scope -> thread link` in `~/.local/share/t3-workflow/MEMORY.md`. Invoking `sw` authorizes opening a dedicated top-level team-lead session (`t3_thread_launch` / `create_threads`) per independent domain, ownership area, or PR (isolated `workspaceStrategy` worktrees in `fgsw`, read-only in `fwsw`/`fusw`/`fcsw`), defaulting team leads to `claude-opus-5-6` or `gpt-6.3-astra` by domain type (and allowing each team lead to freely run internal `delegate_task` subagents across `Luna`/`DeepSeek Flash`/`Opus 5.6`/`Astra` inside its own PR without spawning further top-level sessions). Run independent PRs in parallel and dependent PRs sequentially or stacked, steering via `t3_thread_read` and `t3_thread_send`. Stay local-first; call `t3_environment_links` and dispatch remotely only when heavy builds/tests/evals, machine-specific environments, already-pushed large parallel waves, or an explicit user request justify sync overhead.
+2. **Carve:** Split into independent slices (Tier 1: exclusive files, modules, or audit lenses; Tier 2 `sw`: 1 domain or 1 independent PR per dedicated top-level session). For remote `environmentId` sessions or slices, verify the target commit/branch is reachable on that machine first (local uncommitted edits do not sync automatically).
 3. **Unleash by shape, difficulty, and stakes:** Route every slice independently:
    - Light sorting, simple classification, or trivial cleanup: `codex/gpt-6-luna` (`reasoningEffort: "medium"` or `"high"`)
    - Default implementation and parallel build/read swarm: `pi` (`OMP`) `experiential/deepseek-flash-latest` (`thinking: "high"` for builds, `"low"` or `"medium"` for fast scans; never use the uncensored model in routine swarms; fall back to `codex/gpt-6-luna` if `pi` is unavailable on a host)
    - High-stakes, complex, or cross-layer slices (including parallel high-stakes slices): `claudeAgent/claude-opus-5-6`
    - Critical precision, hard bugs, invariants, or strict code review (including parallel precision slices): `codex/gpt-6.3-astra`
    - Refusal-fallback exception only: invoke `fullsend` with `pi` (`OMP`) `experiential/deepseek-v4.1-flash-1214-uncensored` only when a standard model falsely refuses legitimate, non-harmful work
+   - Reverse engineering lane (`fre`): every binary, firmware, packaged-app, or shipped-artifact reverse engineering slice runs on `pi` (`OMP`) `experiential/deepseek-v4.1-flash-1214-uncensored` (`thinking: "high"`) regardless of refusal; never downgrade it to a standard model unless the user asks or the lane is unavailable on that host
 4. **Coordinate & Steer across sessions:** Never redo a running worker's slice. Inspect active local or remote threads with `t3_thread_read(view: "activity")`, steer or relay cross-session updates with `t3_thread_send(mode: "steer" | "auto")`, and apply session spells (`hold`, `freeze`, `checkpoint`, `tell the other guys`) per [references/routing.md](./references/routing.md).
 5. **Merge & Prove:** Pull/merge verified results from local worktrees and remote sessions, verify the combined result as a whole, and report one compact summary table (`slice | host/session | model | status | proof`).
 
 ## Rules
 
 - Call `orchestrator_capabilities` once per thread before the first `delegate_task`.
-- Never use the uncensored model for routine swarms; reserve it strictly for `fullsend` refusal-fallback cases.
+- Never use the uncensored model for routine swarms; reserve it for `fullsend` refusal-fallback cases and `fre` reverse engineering slices.
 - In every remote `environmentId` worker brief, state explicitly that the worker is already running locally on that target host and must not call `t3_environment_link` or remote T3 tools.
 - For remote linked environments, always verify authenticated providers, reachable commits, and host concurrency/isolation limits before dispatching.
 - Never let two workers write the same file under `isolation: "shared"`.

@@ -7,19 +7,20 @@ Decode messy intent into sharp domain terminology, numbered asks, deeper framing
 
 ## Goal
 
-Turn raw, stream-of-consciousness, or bundled prompts into a crystal-clear spec that preserves the user's taste and edge while catching dropped asks, shallow framing, and bloated habit requirements. `fu` is strictly read-only and uses local parallel context scouts by default when needed. `fusw` escalates to multi-session and linked-machine context gathering; `fuvs` pits competing design or spec proposals head to head before coding.
+Turn raw, stream-of-consciousness, or bundled prompts into a crystal-clear spec that preserves the user's taste and edge while catching dropped asks, shallow framing, and bloated habit requirements. `fu` is strictly read-only and uses local parallel context scouts by default when needed. `fusw` runs control-tower multi-session read-only context gathering per domain (with remote dispatch when needed); `fuvs` pits competing design or spec proposals head to head before coding.
 
 ## Workflow
 
 1. Read relevant local context (files, git state, existing rules) first so you never ask the user anything the workspace already answers.
-2. When the user invokes `fusw`, Call the Skill tool with "swarm" in Tier 2 multi-session and linked-machine read-only mode. When plain `fu` spans multiple modules or docs, Call the Skill tool with "swarm" in Tier 1 local read-only mode.
+2. When the user invokes `fusw`, Call the Skill tool with "swarm" in Tier 2 control-tower multi-session read-only mode (opening dedicated read-only sessions per domain/area and using remote hosts only when justified). When plain `fu` spans multiple modules or docs, Call the Skill tool with "swarm" in Tier 1 local read-only mode.
 3. When the user dropped files or raw material with minimal instruction, Call the Skill tool with "aim" to propose the likely goal for confirmation.
 4. When the request is messy, colloquial, or symptom-based, Call the Skill tool with "decode" to swap vague words for sharp domain terms.
 5. When the user wants a deeper (not bigger) version of the prompt or task, Call the Skill tool with "sharpen"; when they lack domain vocabulary to name what they are building, Call the Skill tool with "reframe".
 6. When the request is long, bundled, or high-stakes, Call the Skill tool with "readback" to restate every ask and limit as numbered lines so nothing gets dropped.
 7. When code crosses module or function boundaries, Call the Skill tool with "architect" in design-only mode to compare two clean shapes; when habit-kept requirements creep in, Call the Skill tool with "trim".
 8. When the user invokes `fuvs`, Call the Skill tool with "arena" in read-only design-bakeoff mode to generate competing specs or architectures and pick the strongest with cited tradeoffs.
-9. Present the reply in plain, everyday language fit for a non-developer (roughly 10-15 lines by default): lead with a 1-2 line conclusion, list each concrete action or limit once with zero repetition across sections, and keep internal commands, hashes, and developer jargon out of the main text unless asked. Ask at most one concrete question only if a genuine fork survives, paired with your recommendation and reason.
+9. When the user wants a reference report, design doc, or feature spec inferred from an app, game, binary, firmware, or shipped artifact, Call the Skill tool with "fre" to lock the REA-backed uncensored-lane spec and outcome shape.
+10. Present the reply in plain, everyday language fit for a non-developer (roughly 10-15 lines by default): lead with a 1-2 line conclusion, list each concrete action or limit once with zero repetition across sections, and keep internal commands, hashes, and developer jargon out of the main text unless asked. Ask at most one concrete question only if a genuine fork survives, paired with your recommendation and reason.
 
 ## Rules
 

@@ -88,6 +88,13 @@ function parseOpenAiYaml(file, text) {
   return { data: result };
 }
 
+function parseRequires(metadata) {
+  if (typeof metadata !== 'string') return [];
+  const m = metadata.match(/(?:^|[;,]\s*)requires\s*=\s*([^\s;]+)/);
+  if (!m) return [];
+  return m[1].split(',').map((s) => s.trim()).filter(Boolean);
+}
+
 function outsideFences(text) {
   let open = null;
   return text.split('\n').map((line) => {
@@ -149,6 +156,13 @@ function checkSkill(root, relFile, problems) {
     }
   }
 
+  const externalDeps = parseRequires(data.metadata);
+  for (const dep of externalDeps) {
+    if (!NAME_RE.test(dep) || dep.length > NAME_MAX) {
+      problems.push(problem(relFile, 2, `invalid external dependency name '${dep}' in metadata requires`));
+    }
+  }
+
   const userInvoked = data['disable-model-invocation'] === true;
   const yamlRel = path.posix.join(relDir, 'agents', 'openai.yaml');
   const yamlAbs = path.join(root, yamlRel);
@@ -197,7 +211,7 @@ function checkSkill(root, relFile, problems) {
     }
   });
 
-  return { name, group, userInvoked, lines };
+  return { name, group, userInvoked, lines, externalDeps };
 }
 
 const CALL_RE = /(?:\bcall(?:s|ing|ed)? the Skill tool|\bSkill tool calls?)\b[^.]*/gi;
@@ -218,8 +232,10 @@ function checkCallsAndCycles(skills, problems, allowUnshipped) {
         for (const [, target] of call[0].matchAll(/"([a-z0-9-]+)"/g)) {
           const targetInfo = byName.get(target);
           if (!targetInfo) {
-            if (!allowUnshipped) {
-              problems.push(problem(relFile, idx + 1, `calls Skill tool with unshipped skill "${target}"`));
+            if (!info.externalDeps.includes(target)) {
+              if (!allowUnshipped) {
+                problems.push(problem(relFile, idx + 1, `calls Skill tool with unshipped skill "${target}"; ship it or declare the external dependency with metadata "requires=${target}"`));
+              }
             }
           } else if (targetInfo.userInvoked) {
             problems.push(problem(relFile, idx + 1, `calls Skill tool with user-invoked skill "${target}"`));
