@@ -1,25 +1,27 @@
 ---
 name: cook
 description: >-
-  Builds features and prototypes in small verifiable slices with bones before polish,
-  git checkpoints before bold changes, clean reverts when worse, and immediate anti-overcooking trims.
-  Use when prototyping, starting a new feature, refactoring fast, or cutting scope bloat.
-  Skip for isolated one-line fixes.
+  xQc-style iterative build loop: rotify the idea to its core loop, ship small runnable slices
+  with bones before polish, checkpoint before bold changes, revert cleanly if worse, and cut
+  overcooking immediately. Use when prototyping, building fast, or when the user says 'let me cook',
+  'lock in', 'overcooking', or 'bones first'. Skip for isolated one-line fixes.
 ---
 
 # Cook
 
-Ship the smallest working slice first, verify it runs, and cut every unrequested abstraction.
+> "Let me cook now. Execution is everything here."
 
-Read [references/anti-overcook.md](./references/anti-overcook.md) when trimming scope bloat or deciding whether to revert vs patch.
+Turn rapid, raw ideas into working builds in small visible steps. Execute the technical work yourself; never hand chores back to the user.
+
+Read [references/anti-overcook.md](./references/anti-overcook.md) for revert triggers, xQc cook cues, and scope-trim checks.
 
 ## Steps
 
-1. **Core Loop:** Define the goal in one sentence, pick the smallest runnable first slice, and park secondary ideas on a `later` list.
-2. **Bones First:** Implement working data flow, interfaces, and layout before polish, styling, or speculative abstractions.
-3. **Checkpoint & Verify:** Create a clean git checkpoint before bold changes, run the actual build/test to prove the slice works, and revert cleanly if an attempt is worse.
-4. **Trim:** Delete unused helpers, extra flags, and unasked refactors before finishing.
+1. **Rotify:** Compress the idea to a one-sentence core loop, pick the smallest runnable first slice, and park everything else on a `later` list.
+2. **Bones First:** Nail working data flow, structure, and feel before styling, abstractions, or micro-optimizations. Apply numeric tweaks literally.
+3. **Try, Verify, Revert:** Checkpoint via git before bold changes, prove the build runs yourself, and revert cleanly if worse instead of layering broken patches.
+4. **Don't Overcook:** Delete unasked wrappers, extra flags, and speculative edits before reporting done.
 
 ## Output
 
-Report: one-sentence core loop, slice shipped, exact verification result (or untested gap), and parked `later` list.
+Lead with: one-sentence core loop, active slice shipped, exact verification proof, and parked `later` list.

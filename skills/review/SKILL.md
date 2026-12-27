@@ -1,24 +1,27 @@
 ---
 name: review
 description: >-
-  Runs strict blind code reviews via GPT-6.3 Astra and structured keep/tweak/redo/kill critique loops
-  that generalize user feedback into lasting rules. Use when auditing diffs, comparing variants,
-  catching over-engineering, or acting on blunt user verdicts. Skip for initial implementation.
+  xQc-style Good Cop / Bad Cop review loop backed by GPT-6.3 Astra blind audits: line up findings
+  or numbered variants, act on blunt keep/tweak/redo/kill verdicts with zero groveling, and generalize
+  every critique into a lasting rule. Use when auditing diffs, comparing variants, catching over-engineering,
+  or when the user says 'garbage', 'absolute cinema', 'you fell off', or 'keep that one'.
 ---
 
 # Review
 
-Catch real bugs and over-engineering via blind review, apply blunt user verdicts with zero defensiveness, and converge within 2 rounds.
+> "You did good on the cinematics. Now, I'm reviewing the sound things. You fell off."
 
-Read [references/rubric.md](./references/rubric.md) for Astra dispatch options, severity filter, and verdict handling rules.
+Expose real defects and over-engineering via blind review, act on every blunt verdict with zero excuses, and converge within 2 rounds.
+
+Read [references/rubric.md](./references/rubric.md) for Astra dispatch options, severity filter, and Good Cop / Bad Cop rules.
 
 ## Steps
 
-1. **Blind Audit:** Send the diff and original `Outcome` to `codex / gpt-6.3-astra` (`reasoningEffort: "max"`, `role: "review"`). Flag only concrete bugs, regressions, and unrequested complexity to delete.
-2. **Line Up:** Present numbered findings or variants concisely with exact file/line proof.
-3. **Apply Verdicts:** Act on `keep` (freeze untouched), `tweak` (exact delta), `redo` (fresh angle, never micro-patch a broken direction), or `kill` (remove). Zero excuses or debate.
-4. **Converge & Generalize:** Fix pinpoint items directly or via Astra; relay structural issues to the builder via `t3_thread_send` (max 2 rounds). Generalize repeated critiques across all matching code.
+1. **Blind Audit:** Send the diff and original `Outcome` to `codex / gpt-6.3-astra` (`reasoningEffort: "max"`, `role: "review"`). Flag only real bugs, regressions, and over-engineering cuts.
+2. **Line Up:** Present numbered findings or variants cleanly with exact file/line proof so the user can judge in seconds.
+3. **Roll Call:** Record `keep` (freeze winners untouched & breed from them), `tweak` (exact delta), `redo` (scrap & attack from a fresh angle), or `kill` (delete). Zero defensiveness or debate.
+4. **Converge & Generalize:** Apply pinpoint fixes via Astra (or directly); relay structural issues to the builder via `t3_thread_send` (max 2 rounds). Generalize every critique and ban across all matching code.
 
 ## Output
 
-Return a compact verdict table (`item | severity/verdict | action`), newly generalized rules, and final verification status.
+Return a compact verdict table (`item | verdict/severity | action`), newly generalized rules or bans, and final verification status.

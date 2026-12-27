@@ -1,4 +1,4 @@
-# Swarm Routing & Supervision Reference
+# Swarm Routing, Spells & Supervision Reference
 
 Call `orchestrator_capabilities` once per thread before the first `delegate_task`.
 
@@ -15,6 +15,16 @@ Call `orchestrator_capabilities` once per thread before the first `delegate_task
 - Set `ultracode: true` on Opus only when explicitly requested, paired with active `activity` checks.
 - For tightly coupled pinpoint batches, authorize Astra in its brief to use internal subagents with explicit file and retry limits.
 - Scale wave concurrency to host headroom (start 4-8 workers per wave; never share a writable file under `isolation: "shared"`).
+
+## xQc Session Control Spells
+
+| Cue | Action |
+|---|---|
+| `hold` / `tell everyone to hold` | Finish current atomic step, then pause; do not destroy good progress |
+| `freeze` | Stop new features immediately; fixes and stabilization only |
+| `checkpoint` | Hold workers, merge into one tested baseline, report summary, then resume |
+| `overcooking` / `hash that` | Immediately `steer` workers to strip scope or `task_cancel` dead-end runs |
+| `tell the other guys` | Relay the update via `t3_thread_send` to every affected worker and confirm |
 
 ## Worker Brief Contract
 
