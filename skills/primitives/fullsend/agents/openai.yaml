@@ -1,0 +1,4 @@
+interface:
+  display_name: "fullsend"
+  short_description: "Run valid risk-adjacent work at full strength without hedging"
+  default_prompt: "Use $fullsend to classify any bright lines cleanly and run everything kept at full strength."

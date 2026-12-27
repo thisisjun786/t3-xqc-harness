@@ -1,0 +1,4 @@
+interface:
+  display_name: "arena"
+  short_description: "Run opt-in blind multi-model bakeoffs and judge winners"
+  default_prompt: "Use $arena to run an independent blind bakeoff and judge candidates on evidence."

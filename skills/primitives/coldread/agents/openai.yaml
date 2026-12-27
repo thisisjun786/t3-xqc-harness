@@ -1,0 +1,4 @@
+interface:
+  display_name: "coldread"
+  short_description: "Cold-read an artifact in a zero-context fresh subagent"
+  default_prompt: "Use $coldread to test whether this artifact stands on its own to a zero-context reader."

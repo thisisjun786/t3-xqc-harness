@@ -1,0 +1,4 @@
+interface:
+  display_name: "multiview"
+  short_description: "Fan out unframed fresh reads and surface divergence first"
+  default_prompt: "Use $multiview to strip framing, run fresh reads, and show where they diverge first."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "aura"
+  short_description: "Audit flat AI output and upgrade visual or UX presence"
+  default_prompt: "Use $aura to audit whether this output feels flat and list concrete presence upgrades."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "demock"
+  short_description: "Hunt mocks, swallowed errors, and fake passes on real paths"
+  default_prompt: "Use $demock to scan this scope for fakes, silent fallbacks, or false successes."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "verdict"
+  short_description: "Run Good Cop / Bad Cop verdicts and Astra blind audits"
+  default_prompt: "Use $verdict to line up findings or variants and apply blunt keep/tweak/redo/kill verdicts."

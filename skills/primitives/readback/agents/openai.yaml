@@ -1,0 +1,4 @@
+interface:
+  display_name: "readback"
+  short_description: "Verify understanding of bundled asks before work starts"
+  default_prompt: "Use $readback to restate my request as numbered asks and catch any genuine fork."

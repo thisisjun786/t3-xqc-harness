@@ -1,0 +1,4 @@
+interface:
+  display_name: "backprop"
+  short_description: "Carry corrections back into durable rules, docs, or skills"
+  default_prompt: "Use $backprop to feed this correction back into the rules or docs that caused it."

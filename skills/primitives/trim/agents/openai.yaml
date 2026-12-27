@@ -1,0 +1,4 @@
+interface:
+  display_name: "trim"
+  short_description: "Question and cut habit-kept requirements in 5-step order"
+  default_prompt: "Use $trim to question these requirements in order and propose deletions before automating."

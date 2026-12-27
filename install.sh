@@ -3,6 +3,17 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+LEGACY_SKILLS=(
+  "t3-swarm-playbook"
+  "t3-neon-swarm"
+  "cook-mode"
+  "good-cop-bad-cop"
+  "translator"
+  "swarm-everything-ultra-mode"
+  "review"
+  "spec"
+)
+
 TARGET_DIRS=(
   "$HOME/.gemini/config/skills"
   "$HOME/.claude/skills"
@@ -24,7 +35,7 @@ for arg in "$@"; do
     -h|--help)
       cat <<EOF
 Usage: $(basename "$0") [--dry-run | --uninstall]
-Installs all skills under skills/doors/ and skills/internal/ across local agent runtimes.
+Installs all skills under skills/doors/ and skills/primitives/ across local agent runtimes.
 EOF
       exit 0
       ;;
@@ -36,7 +47,7 @@ EOF
 done
 
 SKILL_PATHS=()
-for group in doors internal; do
+for group in doors primitives; do
   group_dir="$SCRIPT_DIR/skills/$group"
   [[ -d "$group_dir" ]] || continue
   for skill_dir in "$group_dir"/*; do
@@ -74,6 +85,17 @@ for dir in "${TARGET_DIRS[@]}"; do
   else
     mkdir -p "$dir"
   fi
+  for old in "${LEGACY_SKILLS[@]}"; do
+    old_dest="$dir/$old"
+    if [[ -e "$old_dest" || -L "$old_dest" ]]; then
+      if $DRY_RUN; then
+        echo "[dry-run] rm -rf $old_dest"
+      else
+        rm -rf "$old_dest"
+        echo "Cleaned legacy $old_dest"
+      fi
+    fi
+  done
   for src in "${SKILL_PATHS[@]}"; do
     name="$(basename "$src")"
     dest="$dir/$name"

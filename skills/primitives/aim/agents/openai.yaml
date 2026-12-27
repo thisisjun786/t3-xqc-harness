@@ -1,0 +1,4 @@
+interface:
+  display_name: "aim"
+  short_description: "Infer likely user intent from handed-over files or dumps"
+  default_prompt: "Use $aim to read what I handed over and propose what I likely want to do."

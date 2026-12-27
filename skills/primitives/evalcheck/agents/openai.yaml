@@ -1,0 +1,4 @@
+interface:
+  display_name: "evalcheck"
+  short_description: "Audit evals, metrics, and tests for self-grading leakage"
+  default_prompt: "Use $evalcheck to audit this test or metric for leakage and self-confirming bias."

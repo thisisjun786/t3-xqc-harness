@@ -1,0 +1,4 @@
+interface:
+  display_name: "cook"
+  short_description: "Build fast bones-first slices and cut overcooking"
+  default_prompt: "Use $cook to rotify this idea, ship a small working slice first, and avoid overcooking."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "clean-v0"
+  short_description: "Rewrite patched-over docs or files as a clean v0"
+  default_prompt: "Use $clean-v0 to rewrite this patched artifact cleanly as if it were v0."

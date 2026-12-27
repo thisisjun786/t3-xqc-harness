@@ -1,0 +1,4 @@
+interface:
+  display_name: "narrate"
+  short_description: "Turn live playtest commentary into numbered fix tickets"
+  default_prompt: "Use $narrate to log my live test feedback into a numbered root-cause ticket table."

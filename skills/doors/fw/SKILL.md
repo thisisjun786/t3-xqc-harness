@@ -1,28 +1,31 @@
 ---
 name: fw
-description: "Use when the user asks fw, fucking what, or wants a blunt, plain-language explanation of how something works, why it broke, or why a choice was made, grounded directly in real files or evidence. Read-only: explains without editing or executing changes."
+description: "Use when the user asks fw, fwsw, fwvs, fucking what, or wants a blunt, plain-language explanation of how something works, why it broke, or why a choice was made, grounded directly in real files or evidence. Read-only: explains without editing."
 ---
 
 Inspect the real source first and explain how it works, why it failed, or why a choice was made, in plain direct language.
 
 ## Goal
 
-Give the user a fast, blunt, evidence-backed explanation without guessing from memory, summaries, or assumptions. `fw` is strictly read-only: it investigates and answers, never edits files and never triggers execution.
+Give the user a fast, blunt, evidence-backed explanation without guessing from memory, summaries, or assumptions. `fw` is strictly read-only: it investigates and answers, never edits files and never triggers execution. `fwsw` fans out parallel read-only scouts; `fwvs` runs competing root-cause hypotheses in blind arena mode when the cause is unclear.
 
 ## Workflow
 
 1. Identify the exact artifact, bug, system, or decision the user asked about.
-2. Read the real source directly (code, logs, git history, configs, or docs). For wide codebase searches in T3 Code, fan out read-only `claudeAgent/claude-haiku-5-5` scouts via `delegate_task` (`role: "research"`, `isolation: "shared"`).
-3. When a claim needs two-sided verification against external or codebase ground truth, Call the Skill tool with "xqc-factchk".
-4. When the question benefits from unframed multiple perspectives without leading the witness, Call the Skill tool with "xqc-macrothink".
-5. Explain plainly: lead with the direct answer, separate verified facts from inference or unverified items, and cite exact files or evidence.
+2. When the user invokes `fwvs`, Call the Skill tool with "arena" in read-only hypothesis mode so independent models compete to prove the root cause with real evidence.
+3. When the user invokes `fwsw` or the question spans many files or systems, Call the Skill tool with "swarm" in strict read-only scouting mode to inspect angles in parallel before synthesizing.
+4. Otherwise read the real source directly (code, logs, git history, configs, or docs).
+5. When a claim needs two-sided verification against external or codebase ground truth, Call the Skill tool with "factcheck".
+6. When the question benefits from unframed multiple perspectives without leading the witness, Call the Skill tool with "multiview".
+7. Explain plainly: lead with the direct answer, separate verified facts from inference or unverified items, and cite exact files or evidence.
 
 ## Rules
 
-- Read-only: never edit files, run mutating commands, or start implementation.
+- Read-only: never edit files, run mutating commands, or start implementation, even in `fwsw` or `fwvs` mode.
+- Trigger `arena` only when the user explicitly invokes `fwvs` or asks for competing hypotheses.
 - If the target source cannot be opened or read, stop and report what blocked access instead of guessing.
 - Never repeat the user's question back as filler or hedge with boilerplate.
-- Degrade gracefully: if an internal `xqc-*` skill named above is not installed, run the read-only check directly and note it was unavailable.
+- Degrade gracefully: if a primitive named above is not installed, run the read-only check directly and note it was unavailable.
 - Never call `fg` from `fw`. If the user mixed `fw` and `fg`, answer `fw` first and confirm before running `fg`.
 
 ## Verification

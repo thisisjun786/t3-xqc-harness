@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const GROUPS = ['doors', 'internal'];
+const GROUPS = ['doors', 'primitives'];
 const SECTIONS = ['Goal', 'Workflow', 'Rules', 'Verification'];
 const ALLOWED_KEYS = ['name', 'description', 'license', 'allowed-tools', 'metadata', 'disable-model-invocation'];
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -112,9 +112,6 @@ function checkSkill(root, relFile, problems) {
   if (!GROUPS.includes(group) || parts.length !== 4) {
     problems.push(problem(relFile, 0, `skill must live at skills/<${GROUPS.join('|')}>/<name>/SKILL.md`));
   }
-  if (group === 'internal' && !name.startsWith('xqc-')) {
-    problems.push(problem(relFile, 0, `internal skill '${name}' must use the xqc- prefix`));
-  }
 
   const text = fs.readFileSync(path.join(root, relFile), 'utf8');
   const { data, error } = parseSimpleFrontmatter(relFile, text);
@@ -207,7 +204,12 @@ const CALL_RE = /(?:\bcall(?:s|ing|ed)? the Skill tool|\bSkill tool calls?)\b[^.
 
 function checkCallsAndCycles(skills, problems, allowUnshipped) {
   const byName = new Map();
-  for (const [, info] of skills) byName.set(info.name, info);
+  for (const [, info] of skills) {
+    if (byName.has(info.name)) {
+      problems.push(problem(info.name, 0, `duplicate skill name '${info.name}'`));
+    }
+    byName.set(info.name, info);
+  }
   const edges = [];
 
   for (const [relFile, info] of skills) {

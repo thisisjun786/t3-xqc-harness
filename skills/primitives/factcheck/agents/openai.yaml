@@ -1,0 +1,4 @@
+interface:
+  display_name: "factcheck"
+  short_description: "Verify factual claims in both directions against sources"
+  default_prompt: "Use $factcheck to check these claims both ways against real external or code sources."

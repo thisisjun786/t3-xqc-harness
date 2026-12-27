@@ -1,0 +1,4 @@
+interface:
+  display_name: "debloat"
+  short_description: "Tighten bloated prose or code while preserving behavior"
+  default_prompt: "Use $debloat to strip padding and AI slop from this scope without changing behavior."

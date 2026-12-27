@@ -1,0 +1,4 @@
+interface:
+  display_name: "decode"
+  short_description: "Translate messy slop prompts into sharp domain terms"
+  default_prompt: "Use $decode to translate my rough prompt into exact domain terminology and criteria."

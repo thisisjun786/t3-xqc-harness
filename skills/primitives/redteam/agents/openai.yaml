@@ -1,0 +1,4 @@
+interface:
+  display_name: "redteam"
+  short_description: "Find the single load-bearing objection and cheapest test"
+  default_prompt: "Use $redteam to find the one load-bearing objection that kills this plan and its cheapest test."

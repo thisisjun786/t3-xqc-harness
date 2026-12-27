@@ -1,0 +1,4 @@
+interface:
+  display_name: "adjudicate"
+  short_description: "Weigh multi-model reviews by cited evidence, never vote count"
+  default_prompt: "Use $adjudicate to classify these multi-model findings strictly by verified evidence."
