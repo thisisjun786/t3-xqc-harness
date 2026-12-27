@@ -45,6 +45,14 @@ npm run check              # Strict gate across all 38 skills
 npx rea-agents@latest setup # Install the external REA dependency (reverse-engineer-anything + tools) used by fre
 ```
 
+### Always-On Global Rules per Runtime
+
+`rules/AGENTS.md` contains the always-on rules template. Install it where each runtime loads global rules:
+- **Claude Code:** `~/.claude/CLAUDE.md`
+- **Codex:** `~/.codex/AGENTS.md`
+- **Antigravity (Gemini):** Must be packaged as a global plugin at `~/.gemini/config/plugins/t3-xqc-harness/{plugin.json,rules/AGENTS.md}` (a standalone `~/.gemini/config/AGENTS.md` is not auto-loaded globally by Antigravity).
+- **Cursor / Grok Build:** `~/.cursor/rules/work-guidelines.mdc` (`alwaysApply: true`).
+
 ## Credits & License
 
 MIT. Adapted from [`lucifertrj/xqcstack`](https://github.com/lucifertrj/xqcstack) (MIT), [`LilMGenius/paperthin`](https://github.com/LilMGenius/paperthin) (MIT), and Lauren Tan's [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (MIT). The `fre` primitive depends on the externally installed [`morluto/rea`](https://github.com/morluto/rea) skill (MIT, not vendored here). See [NOTICE](./NOTICE) and [LICENSE](./LICENSE).
