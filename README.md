@@ -50,7 +50,7 @@ npx rea-agents@latest setup # Install the external REA dependency (reverse-engin
 `rules/AGENTS.md` contains the always-on rules template. Install it where each runtime loads global rules:
 - **Claude Code:** `~/.claude/CLAUDE.md`
 - **Codex:** `~/.codex/AGENTS.md`
-- **Antigravity (Gemini):** Must be packaged as a global plugin at `~/.gemini/config/plugins/t3-xqc-harness/{plugin.json,rules/AGENTS.md}` (a standalone `~/.gemini/config/AGENTS.md` is not auto-loaded globally by Antigravity).
+- **Antigravity (Gemini):** Must be packaged as a global plugin at `~/.gemini/config/plugins/t3-xqc-harness/{plugin.json,rules/AGENTS.md}` (a standalone `~/.gemini/config/AGENTS.md` is not auto-loaded globally by Antigravity). In T3 Code, also add `{"entries":[{"path":"<HOME>/.gemini/config/plugins"}]}` to `~/.t3/userdata/providers/antigravity/<provider-id>/config/plugins.json` so T3's isolated `--gemini-dir` discovers the global plugin.
 - **Cursor / Grok Build:** `~/.cursor/rules/work-guidelines.mdc` (`alwaysApply: true`).
 
 ## Credits & License
