@@ -4,10 +4,19 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 SKILLS=(
+  "swarm"
+  "cook"
+  "review"
+  "spec"
+)
+
+LEGACY_SKILLS=(
   "t3-swarm-playbook"
+  "t3-neon-swarm"
   "cook-mode"
   "good-cop-bad-cop"
   "translator"
+  "swarm-everything-ultra-mode"
 )
 
 TARGET_DIRS=(
@@ -31,7 +40,7 @@ for arg in "$@"; do
     -h|--help)
       cat <<EOF
 Usage: $(basename "$0") [--dry-run | --uninstall]
-Installs the 4 t3-xqc-harness skills (${SKILLS[*]}) across local agent runtimes.
+Installs the 4 concise t3-xqc-harness skills (${SKILLS[*]}) across local agent runtimes.
 EOF
       exit 0
       ;;
@@ -44,7 +53,7 @@ done
 
 if $UNINSTALL; then
   for dir in "${TARGET_DIRS[@]}"; do
-    for skill in "${SKILLS[@]}"; do
+    for skill in "${SKILLS[@]}" "${LEGACY_SKILLS[@]}"; do
       dest="$dir/$skill"
       if [[ -e "$dest" || -L "$dest" ]]; then
         if $DRY_RUN; then
@@ -73,6 +82,17 @@ for dir in "${TARGET_DIRS[@]}"; do
   else
     mkdir -p "$dir"
   fi
+  for old in "${LEGACY_SKILLS[@]}"; do
+    old_dest="$dir/$old"
+    if [[ -e "$old_dest" || -L "$old_dest" ]]; then
+      if $DRY_RUN; then
+        echo "[dry-run] rm -rf $old_dest"
+      else
+        rm -rf "$old_dest"
+        echo "Cleaned legacy $old_dest"
+      fi
+    fi
+  done
   for skill in "${SKILLS[@]}"; do
     src="$SCRIPT_DIR/skills/$skill"
     dest="$dir/$skill"

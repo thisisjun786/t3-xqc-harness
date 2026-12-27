@@ -1,44 +1,26 @@
 # t3-xqc-harness
 
-A lightweight, always-on prompt harness and 4-skill playbook pack for **T3 Code** cross-provider multi-agent orchestration.
+Always-on orchestration rules and **4 concise, progressive-disclosure Agent Skills** for **T3 Code** cross-provider multi-agent workflows.
 
-Instead of forcing you to memorize slash commands or model names on every turn, this setup splits responsibilities cleanly:
+Designed around the Agent Skills 3-tier loading spec:
+- **Level 1 (Metadata):** Crisp third-person `name` + `description` with non-overlapping `Use when...` boundaries.
+- **Level 2 (`SKILL.md`):** Short, procedural runbooks (<= 40 lines each) with zero filler.
+- **Level 3 (`references/*.md`):** Detailed routing tables, contracts, rubrics, and checklists loaded only on demand.
 
-1. **Always-On Global Rules (`rules/AGENTS.md`)** — Core behavioral principles loaded on every turn: intent-first decoding, bones-before-polish execution, autonomous delegation & live worker steering, and zero-excuse critique absorption.
-2. **4 Lean On-Demand Playbooks (`skills/`)** — Loaded by the agent only when a phase actually needs them, keeping baseline context small and avoiding trigger collisions.
+## The 4 Invocable Skills
 
-## Architecture
+Call them explicitly when you want a specific mode, or let the always-on rules invoke them automatically:
 
-```text
-User (raw intent, no magic keywords needed)
-  │
-  ▼
-Always-On Global Rules (AGENTS.md / CLAUDE.md / work-guidelines.mdc)
-  ├─ Trivial 1–2 line edit or question ──▶ handle directly
-  └─ Non-trivial work ──▶ Orchestrator (e.g. Gemini Neon) loads playbooks on demand:
-       ├─ t3-swarm-playbook
-       │    ├─ Scout:           claudeAgent / claude-haiku-5-5
-       │    ├─ Parallel Swarm:  codex / gpt-6-luna + antigravity / gemini-helium (xhigh)
-       │    ├─ Large Features:  claudeAgent / claude-opus-5-6 (worktree)
-       │    ├─ Pinpoint & QA:   codex / gpt-6.3-astra (xhigh–max)
-       │    └─ Live Steering:   t3_thread_read(view:"activity") -> steer / task_cancel
-       ├─ cook-mode         (core loop first, anti-overcooking, clean revert)
-       ├─ good-cop-bad-cop  (numbered variants, blunt verdicts, rule generalization)
-       └─ translator        (decode rough/colloquial intent into sharp specs)
-```
-
-## Included Skills (4)
-
-| Skill | Purpose |
-| :--- | :--- |
-| [`t3-swarm-playbook`](skills/t3-swarm-playbook/SKILL.md) | T3 Code `delegate_task` routing, `worktree` isolation, worker contracts, live `activity` supervision (`steer`/`cancel`), and Astra blind review convergence (max 2 rounds). |
-| [`cook-mode`](skills/cook-mode/SKILL.md) | Iterative prototyping loop: shrink to the core loop, build bones before polish, checkpoint before bold refactors, revert cleanly if worse, and trim unrequested complexity. |
-| [`good-cop-bad-cop`](skills/good-cop-bad-cop/SKILL.md) | Blunt review loop: line up variants cleanly, apply `keep`/`tweak`/`redo`/`kill` verdicts with zero defensiveness, redo misses from a fresh angle, and generalize critiques into lasting rules. |
-| [`translator`](skills/translator/SKILL.md) | Decode messy, colloquial, or symptom-based prompts into precise domain terminology and checkable acceptance criteria without interrogating the user. |
+| Skill | Invoke (Antigravity·Claude / Codex) | Purpose | Reference |
+| :--- | :--- | :--- | :--- |
+| [`swarm`](skills/swarm/SKILL.md) | `/swarm` (`$swarm`) | Cross-provider parallel delegation (Haiku, Luna, Helium `xhigh`, Opus, Astra), `worktree` isolation, live `activity` steering & `task_cancel`. | [`routing.md`](skills/swarm/references/routing.md) |
+| [`cook`](skills/cook/SKILL.md) | `/cook` (`$cook`) | Bones-first prototyping, small runnable slices, git checkpoints, clean reverts, and anti-overcooking trims. | [`anti-overcook.md`](skills/cook/references/anti-overcook.md) |
+| [`review`](skills/review/SKILL.md) | `/review` (`$review`) | Blind `gpt-6.3-astra (max)` defect/over-engineering audits + `keep`/`tweak`/`redo`/`kill` verdict loops (max 2 rounds). | [`rubric.md`](skills/review/references/rubric.md) |
+| [`spec`](skills/spec/SKILL.md) | `/spec` (`$spec`) | Decode rough/colloquial requests into domain terminology, scope locks, and checkable acceptance criteria. | [`domain-swaps.md`](skills/spec/references/domain-swaps.md) |
 
 ## Install
 
-### 1. Install the 4 skills across local agent runtimes
+### 1. Install the 4 skills
 
 ```bash
 git clone https://github.com/thisisjun786/t3-xqc-harness.git
@@ -46,29 +28,16 @@ cd t3-xqc-harness
 ./install.sh
 ```
 
-By default, `install.sh` copies the 4 skills to:
-- `~/.gemini/config/skills/` (Antigravity)
-- `~/.claude/skills/` (Claude Code)
-- `~/.codex/skills/` (Codex)
-- `~/.agents/skills/` (Shared / Grok Build)
-- `~/.cursor/skills/` (Cursor, if the directory exists)
+Installs to `~/.gemini/config/skills`, `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, and `~/.cursor/skills` (if present).
 
-Useful flags:
 ```bash
-./install.sh --dry-run     # Preview changes
-./install.sh --uninstall   # Remove the 4 skills
+./install.sh --dry-run
+./install.sh --uninstall
 ```
 
-### 2. Add the always-on rules
+### 2. Add always-on rules (optional, recommended)
 
-Append or merge [`rules/AGENTS.md`](rules/AGENTS.md) into your global rule files so the orchestrator applies these behaviors automatically without manual trigger words:
-
-- Antigravity: `~/.gemini/config/AGENTS.md`
-- Claude Code: `~/.claude/CLAUDE.md`
-- Codex: `~/.codex/AGENTS.md`
-- Cursor / Grok Build: `~/.cursor/rules/work-guidelines.mdc` (with `alwaysApply: true`)
-
-Start a new T3 Code thread afterward so your runtimes pick up the updated rules and skills.
+Merge [`rules/AGENTS.md`](rules/AGENTS.md) into your global rules (`~/.gemini/config/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.cursor/rules/work-guidelines.mdc`) so the orchestrator routes and supervises automatically even when you don't call a slash command.
 
 ## Validate
 
@@ -80,7 +49,7 @@ bash -n install.sh
 
 ## Acknowledgements
 
-`cook-mode`, `good-cop-bad-cop`, and `translator` are adapted from the MIT-licensed [`lucifertrj/xqcstack`](https://github.com/lucifertrj/xqcstack) skill collection and refactored for intent-driven, always-on T3 Code orchestration.
+`cook`, `review`, and `spec` draw inspiration from the MIT-licensed [`lucifertrj/xqcstack`](https://github.com/lucifertrj/xqcstack) workflow concepts, restructured into 4 progressive-disclosure skills tailored for T3 Code.
 
 ## License
 
