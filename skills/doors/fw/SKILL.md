@@ -1,9 +1,9 @@
 ---
 name: fw
-description: "Use when the user asks fw, fwsw, fwvs, fucking what, or wants a blunt, plain-language explanation of how something works, why it broke, or why a choice was made, grounded directly in real files or evidence. Read-only: explains without editing."
+description: "Use when the user asks fw, fwsw, fwvs, fucking what, or wants read-only research, codebase or external-project analysis, architecture or feature comparison, or a plain-language explanation of how something works, why it broke, or why a choice was made. Read-only: investigates and explains without editing."
 ---
 
-Inspect the real source first and explain how it works, why it failed, or why a choice was made, in plain direct language.
+Inspect the real source first and run read-only research, technical comparison, or plain-language explanation of how it works, why it failed, or why a choice was made.
 
 ## Goal
 

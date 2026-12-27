@@ -1,6 +1,6 @@
 ---
 name: fc
-description: "Use when the user asks fc, fcsw, fcvs, check, reviews outputs, compares variants, narrates playtest bugs, or wants brutal Good Cop / Bad Cop verdicts, interrogate repro audits, blast-radius proof, and live artifact verification. Read-only: audits without editing."
+description: "Use when the user asks fc, fcsw, fcvs, or wants a read-only audit, verification, or blunt verdict on already-produced code, diffs, PRs, benchmarks, plans, or candidate variants (Good Cop / Bad Cop, interrogate repro audits, blast-radius proof, live artifact checks). Not for general research or external-project exploration (use fw)."
 ---
 
 Open the real output, audit it cold with zero self-deception, and return blunt evidence-backed verdicts without silently mutating code.
@@ -30,7 +30,7 @@ Separate real working quality from plausible-looking AI slop and self-reported "
 
 ## Rules
 
-- Read-only: inspect, run read-only checks, and render verdicts; never silently edit or fix failures during `fc`, `fcsw`, or `fcvs`.
+- Read-only: inspect, run read-only checks, and render verdicts on produced outputs, PRs, plans, or benchmarks; never silently edit or fix failures during `fc`, `fcsw`, or `fcvs`. Route general codebase/external-project research and technology comparisons to `fw` instead of `fc`.
 - For bug or code review, union findings via `fc`/`fcsw` and `adjudicate`; never use `fcvs` to discard valid defects found by a losing reviewer.
 - Zero groveling, excuses, or debate; lead with a 1-2 line verdict in plain everyday language (roughly 10-15 lines by default, zero section repetition) and keep file/line evidence compact so non-developers can scan fast.
 - Degrade gracefully: skip any primitive that does not apply or is not installed, stating only meaningful skips.

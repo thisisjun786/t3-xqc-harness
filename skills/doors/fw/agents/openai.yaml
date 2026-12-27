@@ -1,4 +1,4 @@
 interface:
   display_name: "fw"
-  short_description: "Explain how or why from real source, read-only"
+  short_description: "Research, compare, and explain from real source, read-only"
   default_prompt: "Use $fw to inspect the real source and explain this plainly without changing files."
