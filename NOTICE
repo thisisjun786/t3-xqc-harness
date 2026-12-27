@@ -1,13 +1,25 @@
 # Third-Party Notices
 
-This repository adapts workflow concepts, skills, and scripts from the following MIT-licensed projects:
+This repository adapts workflow concepts, skills, principles, playbooks, and scripts from the following MIT-licensed projects. Their original copyright notices and MIT license terms are preserved below:
 
-- **xqcstack** (https://github.com/lucifertrj/xqcstack)
-  - License: MIT
-  - Attribution: lucifertrj
-  - Adapted into: `swarm`, `cook`, `decode`, `verdict`, `aura`, `narrate`.
+## xqcstack
+- Source: https://github.com/lucifertrj/xqcstack
+- License: MIT
+- Copyright (c) 2026 lucifertrj
+- Adapted into: `swarm`, `cook`, `decode`, `verdict`, `aura`, `narrate`.
 
-- **paperthin** (https://github.com/LilMGenius/paperthin)
-  - License: MIT
-  - Attribution: Bran Lee (LilMGenius)
-  - Skill authoring conventions (`Goal`/`Workflow`/`Rules`/`Verification`, `agents/openai.yaml`, `WHEN_WINDOW`, `Call the Skill tool`, gate checks) and adapted into: `factcheck`, `multiview`, `readback`, `aim`, `trim` (with `table.mjs` and `ledger.mjs`), `fullsend` (with `verdicts.md`), `clean-v0`, `debloat`, `backprop`, `redteam`, `coldread`, `demock` (with `scan.mjs`), `evalcheck`, `adjudicate` (with `segments.mjs`).
+## paperthin
+- Source: https://github.com/LilMGenius/paperthin
+- License: MIT
+- Copyright (c) 2026 LilMGenius
+- Skill authoring conventions (`Goal`/`Workflow`/`Rules`/`Verification`, `agents/openai.yaml`, `WHEN_WINDOW`, `Call the Skill tool`, gate checks) and adapted into: `factcheck`, `multiview`, `readback`, `aim`, `trim` (with `table.mjs` and `ledger.mjs`), `fullsend` (with `verdicts.md`), `clean-v0`, `debloat`, `backprop`, `redteam`, `coldread`, `demock` (with `scan.mjs`), `evalcheck`, `adjudicate` (with `segments.mjs`).
+
+## pstack
+- Source: https://github.com/cursor/plugins/tree/main/pstack
+- License: MIT
+- Copyright (c) 2026 Lauren Tan
+- Adapted for T3 Code into: `sharpen`, `reframe`, `why`, `teach`, `architect`, `tdd`, `figure-it-out`, `show-me-your-work`, `blast-radius`, `interrogate`, `benchmark-checklist`, and `devkit` (24 engineering principles and 19 T3-adapted playbooks).
+
+---
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of each of the above MIT-licensed works and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the following conditions: the above copyright notices and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

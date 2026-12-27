@@ -7,17 +7,22 @@ Inspect the real source first and explain how it works, why it failed, or why a 
 
 ## Goal
 
-Give the user a fast, blunt, evidence-backed explanation without guessing from memory, summaries, or assumptions. `fw` is strictly read-only: it investigates and answers, never edits files and never triggers execution. `fwsw` fans out parallel read-only scouts; `fwvs` runs competing root-cause hypotheses in blind arena mode when the cause is unclear.
+Give the user a fast, blunt, evidence-backed explanation without guessing from memory, summaries, or assumptions. `fw` is strictly read-only and uses local parallel read-only scouts by default whenever investigation spans multiple areas. `fwsw` escalates to multi-session and linked-machine parallel investigation; `fwvs` runs competing root-cause hypotheses in blind arena mode when the cause is unclear.
 
 ## Workflow
 
 1. Identify the exact artifact, bug, system, or decision the user asked about.
 2. When the user invokes `fwvs`, Call the Skill tool with "arena" in read-only hypothesis mode so independent models compete to prove the root cause with real evidence.
-3. When the user invokes `fwsw` or the question spans many files or systems, Call the Skill tool with "swarm" in strict read-only scouting mode to inspect angles in parallel before synthesizing.
+3. When the user invokes `fwsw`, Call the Skill tool with "swarm" in Tier 2 multi-session and linked-machine read-only mode. When plain `fw` spans many files or systems, Call the Skill tool with "swarm" in Tier 1 local read-only mode.
 4. Otherwise read the real source directly (code, logs, git history, configs, or docs).
-5. When a claim needs two-sided verification against external or codebase ground truth, Call the Skill tool with "factcheck".
-6. When the question benefits from unframed multiple perspectives without leading the witness, Call the Skill tool with "multiview".
-7. Explain plainly: lead with the direct answer, separate verified facts from inference or unverified items, and cite exact files or evidence.
+5. Pick specialized investigation primitives when they fit:
+   - Motivation or history ("why was this built this way?"): Call the Skill tool with "why".
+   - Deep diagrammed understanding ("teach me this subsystem"): Call the Skill tool with "teach".
+   - Expert vocabulary and neighboring-field framing: Call the Skill tool with "reframe".
+   - Hidden downstream breakage ("what could this break?"): Call the Skill tool with "blast-radius".
+   - Two-sided factual claim verification: Call the Skill tool with "factcheck".
+   - Unframed multiple perspectives without leading the witness: Call the Skill tool with "multiview".
+6. Explain plainly like one human talking to another: strip invented jargon and raw log dumps, put the direct answer first, separate verified facts from inference or unverified items, and cite exact files or evidence.
 
 ## Rules
 
@@ -34,4 +39,4 @@ Before replying, confirm:
 
 1. Every claim about the target rests on a source read directly, or is explicitly labeled inferred or unverified.
 2. No files were modified and no mutating actions ran.
-3. The answer leads with plain, direct language before supporting details.
+3. The answer leads with plain, jargon-free language before supporting details.

@@ -1,13 +1,13 @@
 # t3-xqc-harness Authoring Guide
 
-This repository pairs four cognitive entry doors (`fw`, `fu`, `fg`, `fc`, each supporting the `sw` parallel swarm suffix) with shared, door-agnostic primitives adapted from `xqcstack` and `paperthin` for T3 Code.
+This repository pairs four cognitive entry doors (`fw`, `fu`, `fg`, `fc`, each supporting `sw` parallel swarm and `vs` opt-in blind arena suffixes) with 33 shared, door-agnostic primitives adapted from `xqcstack`, `paperthin`, and Lauren Tan's `pstack` for T3 Code.
 
 ## Layout
 
 ```text
 skills/
 ├── doors/        4 cognitive entry points (fw, fu, fg, fc)
-└── primitives/   20 shared skills callable by any door in a DAG
+└── primitives/   33 shared skills callable by any door in a DAG (including devkit with 24 principles + 19 playbooks)
 ```
 
 Every skill directory contains:
@@ -42,4 +42,4 @@ Rules enforced by `npm run check`:
 
 ## Attribution
 
-Keep upstream MIT credits accurate in [NOTICE](./NOTICE). Never strip attribution when adapting upstream skills or scripts.
+Keep upstream MIT credits accurate in [NOTICE](./NOTICE). Never strip attribution when adapting upstream skills, principles, playbooks, or scripts.

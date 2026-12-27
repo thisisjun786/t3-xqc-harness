@@ -1,25 +1,27 @@
 ---
 name: fg
-description: "Use when the user asks fg, fgsw, fgvs, fucking go, let me cook, or wants an agreed goal executed end to end using xQc cooking, T3 Code multi-model swarms, blind bakeoffs, and verified delivery to the stated stopping point."
+description: "Use when the user asks fg, fgsw, fgvs, fucking go, let me cook, or wants an agreed goal executed end to end using xQc cooking, pstack devkit principles and playbooks, T3 Code local or multi-machine swarms, and verified delivery."
 ---
 
-Execute the agreed goal to its stated stopping point at full strength using xQc cooking, T3 multi-model swarms, and clean v0 delivery.
+Execute the agreed goal to its stated stopping point at full strength using xQc cooking, pstack engineering rigor, default local swarms, and `fgsw` multi-session linked-machine orchestration.
 
 ## Goal
 
-Drive a task from intent to verified artifact without forcing the user to micromanage models or steps. `fg` picks the right execution mix automatically: bones-first prototyping, parallel T3 Code cross-provider swarms (`fgsw` or multi-slice work), opt-in isolated `worktree` bakeoffs (`fgvs` for unclear UI/perf/stuck problems), full-strength delivery without hedging, clean v0 polish, and rule backpropagation when corrections repeat.
+Drive a task from intent to verified artifact without forcing the user to micromanage models or steps. Plain `fg` already runs local cross-provider parallel subagent orchestration by default for multi-slice work (`Haiku` scouts, `Luna xhigh` default parallel swarm, `Opus` high-stakes builds, `Astra` pinpoint fixes). `fgsw` escalates to multi-session and linked-machine orchestration across remote environments; `fgvs` runs opt-in isolated `worktree` bakeoffs.
 
 ## Workflow
 
 1. Lock the target, stopping point, and observable verification check (respect explicit stops like "design only" or "verify only"). For trivial 1-2 line edits, finish directly without delegation.
 2. When the request is bundled or ambiguous before coding, Call the Skill tool with "readback" to confirm every ask and limit.
-3. When the user invokes `fgvs` or asks for a blind implementation bakeoff on an isolated, reversible problem, Call the Skill tool with "arena" in isolated worktree mode to run competing candidates, judge on evidence, and land only the winner.
-4. When building a feature, prototype, or fast iteration, Call the Skill tool with "cook" to lock the one-sentence core loop, build bones first, and cut overcooking.
-5. When the user invokes `fgsw`, the work splits into parallel slices, or specialized T3 models fit (Haiku scouts, Luna or Helium xhigh swarms, Opus large builds, Astra pinpoint fixes), Call the Skill tool with "swarm" in execute mode.
-6. When risk-adjacent work is about to be hedged, softened, or watered down unnecessarily, Call the Skill tool with "fullsend" to keep valid work at full strength.
-7. After landing substantial edits or messy patches, Call the Skill tool twice, for "clean-v0" and "debloat", so the result reads as a clean v0 with zero dead scaffolding.
-8. When a user correction revealed a recurring pattern worth encoding, Call the Skill tool with "backprop" to carry the lesson back into durable rules or docs.
-9. Verify the final real artifact directly (run tests, inspect actual output/diff) before reporting what changed and what passed.
+3. For non-trivial engineering work, Call the Skill tool with "devkit" to open only the matching principles and T3 playbook (when no playbook fits a large or cross-cutting job, Call the Skill tool with "figure-it-out"; for long or unattended runs, Call the Skill tool with "show-me-your-work").
+4. Before writing code across function or module boundaries, Call the Skill tool with "architect"; for cheap, clear bug repro paths, Call the Skill tool with "tdd".
+5. When the user invokes `fgvs` or asks for a blind implementation bakeoff on an isolated, reversible problem, Call the Skill tool with "arena" in isolated worktree mode to run competing candidates, judge on evidence, and land only the winner.
+6. When building a feature, prototype, or fast iteration, Call the Skill tool with "cook" to lock the one-sentence core loop, build bones first, and cut overcooking.
+7. When the user invokes `fgsw`, Call the Skill tool with "swarm" in Tier 2 multi-session and linked-machine execute mode. When plain `fg` splits into independent slices or benefits from specialized models, Call the Skill tool with "swarm" in Tier 1 local execute mode.
+8. When risk-adjacent work is about to be hedged, softened, or watered down unnecessarily, Call the Skill tool with "fullsend" to keep valid work at full strength.
+9. After landing substantial edits or messy patches, Call the Skill tool twice, for "clean-v0" and "debloat", so the result reads as a clean v0 with zero dead scaffolding.
+10. When a user correction revealed a recurring pattern worth encoding, Call the Skill tool with "backprop" to carry the lesson back into durable rules or docs.
+11. Verify the final real artifact directly (run tests, inspect actual output/diff) before reporting what changed and what passed.
 
 ## Rules
 

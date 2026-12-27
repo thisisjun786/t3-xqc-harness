@@ -1,0 +1,4 @@
+interface:
+  display_name: "interrogate"
+  short_description: "Run isolated adversaries; keep only repro-proven findings"
+  default_prompt: "Use $interrogate to stress-test this change with isolated adversaries and report repro-proven bugs."

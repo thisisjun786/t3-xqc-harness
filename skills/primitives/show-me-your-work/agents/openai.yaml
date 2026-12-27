@@ -1,0 +1,4 @@
+interface:
+  display_name: "show-me-your-work"
+  short_description: "Log append-only TSV decisions and cross-review the trail"
+  default_prompt: "Use $show-me-your-work to record an append-only TSV decision trail and audit it before handback."

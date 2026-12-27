@@ -1,0 +1,4 @@
+interface:
+  display_name: reframe
+  short_description: Find precise terms for a technical problem
+  default_prompt: $reframe Reframe this description with useful domain language.

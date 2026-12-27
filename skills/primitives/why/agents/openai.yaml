@@ -1,0 +1,4 @@
+interface:
+  display_name: why
+  short_description: Trace design rationale through project history
+  default_prompt: $why Explain why this decision was made from the record.

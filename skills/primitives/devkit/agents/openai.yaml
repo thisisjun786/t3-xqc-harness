@@ -1,0 +1,4 @@
+interface:
+  display_name: "devkit"
+  short_description: "Apply engineering principles and verify the resulting work"
+  default_prompt: "Use $devkit to guide this engineering task."

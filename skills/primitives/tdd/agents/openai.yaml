@@ -1,0 +1,4 @@
+interface:
+  display_name: tdd
+  short_description: Prove a bug with a focused regression test
+  default_prompt: $tdd Fix this bug with a focused regression test.

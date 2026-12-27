@@ -1,0 +1,4 @@
+interface:
+  display_name: "benchmark-checklist"
+  short_description: "Vet benchmarks for limiter, tuning, errors, and repeatability"
+  default_prompt: "Use $benchmark-checklist to vet this benchmark run across all seven checks before reporting numbers."

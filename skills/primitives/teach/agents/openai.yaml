@@ -1,0 +1,4 @@
+interface:
+  display_name: teach
+  short_description: Explain code and decisions in plain language
+  default_prompt: $teach Help me understand this code or subsystem.

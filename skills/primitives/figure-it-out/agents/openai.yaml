@@ -1,0 +1,4 @@
+interface:
+  display_name: "figure-it-out"
+  short_description: "Design and run an auditable multi-phase playbook with gates"
+  default_prompt: "Use $figure-it-out to frame a playbook, verify each unit against a predicate, and log decisions."

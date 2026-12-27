@@ -1,0 +1,4 @@
+interface:
+  display_name: sharpen
+  short_description: Deepen a task and rewrite its prompt
+  default_prompt: $sharpen Make this request deeper without expanding its scope.

@@ -1,0 +1,4 @@
+interface:
+  display_name: architect
+  short_description: Compare system designs before implementation
+  default_prompt: $architect Design this change before code is written.

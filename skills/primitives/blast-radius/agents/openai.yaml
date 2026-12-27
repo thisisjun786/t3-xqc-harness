@@ -1,0 +1,4 @@
+interface:
+  display_name: "blast-radius"
+  short_description: "Trace non-obvious breakage and prove the core safety fact"
+  default_prompt: "Use $blast-radius to trace breakage beyond grep and prove the core safety fact by running code."

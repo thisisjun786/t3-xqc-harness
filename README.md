@@ -1,13 +1,14 @@
 # t3-xqc-harness
 
-Four cognitive entry doors (`fw`, `fu`, `fg`, `fc`, each supporting `sw` parallel swarm and `vs` opt-in blind arena suffixes) routing 21 shared xQc-style and Paperthin-grade primitive skills in **T3 Code**.
+Four cognitive entry doors (`fw`, `fu`, `fg`, `fc`, each supporting `sw` parallel swarm and `vs` opt-in blind arena suffixes) routing **33 shared primitives** combining **xQc prompting loops**, **Paperthin verification skills**, and **Lauren Tan's pstack engineering kit** (24 principles + 19 T3-adapted playbooks) in **T3 Code**.
 
 ## Architecture
 
 ```text
 skills/
 ├── doors/        fw · fu · fg · fc   (4 entry points, supporting sw and vs suffixes)
-└── primitives/   21 shared, door-agnostic skills called via the Skill tool (acyclic DAG)
+└── primitives/   33 shared, door-agnostic skills called via the Skill tool (acyclic DAG)
+                  └── devkit/references/{principles.md, principles/*.md, playbooks.md, playbooks/*.md}
 ```
 
 Every skill follows Paperthin's cross-runtime authoring contract enforced by `npm run check`:
@@ -20,23 +21,24 @@ Every skill follows Paperthin's cross-runtime authoring contract enforced by `np
 | Door | Suffixes | Role | Read-only |
 | :--- | :--- | :--- | :---: |
 | **[fw](skills/doors/fw/SKILL.md)** | `fwsw`, `fwvs` | Inspect real source and explain how or why plainly | Yes |
-| **[fu](skills/doors/fu/SKILL.md)** | `fusw`, `fuvs` | Decode messy slop into sharp domain terms and locked specs | Yes |
-| **[fg](skills/doors/fg/SKILL.md)** | `fgsw`, `fgvs` | Cook, swarm across T3 models, run bakeoffs, and verify delivery | |
-| **[fc](skills/doors/fc/SKILL.md)** | `fcsw`, `fcvs` | Verify real artifacts, run blind reviews and blunt verdicts | Yes |
+| **[fu](skills/doors/fu/SKILL.md)** | `fusw`, `fuvs` | Decode messy slop, sharpen depth, and lock specs | Yes |
+| **[fg](skills/doors/fg/SKILL.md)** | `fgsw`, `fgvs` | Cook, apply devkit playbooks, swarm across T3 models, verify delivery | |
+| **[fc](skills/doors/fc/SKILL.md)** | `fcsw`, `fcvs` | Verify real artifacts, interrogate with repros, run blunt verdicts | Yes |
 
-## The 21 Shared Primitives (`skills/primitives/`)
+## The 33 Shared Primitives (`skills/primitives/`)
 
 Any door calls whichever primitives fit the job:
 
-- **Multi-Agent Swarm & Arena:** [`swarm`](skills/primitives/swarm/SKILL.md), [`arena`](skills/primitives/arena/SKILL.md)
-- **Intent & Scope:** [`decode`](skills/primitives/decode/SKILL.md), [`readback`](skills/primitives/readback/SKILL.md), [`aim`](skills/primitives/aim/SKILL.md), [`trim`](skills/primitives/trim/SKILL.md)
+- **Swarm & Arena:** [`swarm`](skills/primitives/swarm/SKILL.md) (stakes-aware T3 routing: `Haiku`, `Luna xhigh`, `Opus`, `Astra`), [`arena`](skills/primitives/arena/SKILL.md)
+- **Engineering Devkit:** [`devkit`](skills/primitives/devkit/SKILL.md) ([24 principles](skills/primitives/devkit/references/principles.md) + [19 T3 playbooks](skills/primitives/devkit/references/playbooks.md)), [`architect`](skills/primitives/architect/SKILL.md), [`tdd`](skills/primitives/tdd/SKILL.md), [`figure-it-out`](skills/primitives/figure-it-out/SKILL.md), [`show-me-your-work`](skills/primitives/show-me-your-work/SKILL.md)
+- **Intent, Framing & Scope:** [`decode`](skills/primitives/decode/SKILL.md), [`sharpen`](skills/primitives/sharpen/SKILL.md), [`reframe`](skills/primitives/reframe/SKILL.md), [`readback`](skills/primitives/readback/SKILL.md), [`aim`](skills/primitives/aim/SKILL.md), [`trim`](skills/primitives/trim/SKILL.md)
 - **Build, Clean & Learn:** [`cook`](skills/primitives/cook/SKILL.md), [`fullsend`](skills/primitives/fullsend/SKILL.md), [`clean-v0`](skills/primitives/clean-v0/SKILL.md), [`debloat`](skills/primitives/debloat/SKILL.md), [`backprop`](skills/primitives/backprop/SKILL.md)
-- **Investigate, Verify & Critique:** [`factcheck`](skills/primitives/factcheck/SKILL.md), [`multiview`](skills/primitives/multiview/SKILL.md), [`verdict`](skills/primitives/verdict/SKILL.md), [`aura`](skills/primitives/aura/SKILL.md), [`narrate`](skills/primitives/narrate/SKILL.md), [`redteam`](skills/primitives/redteam/SKILL.md), [`coldread`](skills/primitives/coldread/SKILL.md), [`demock`](skills/primitives/demock/SKILL.md), [`evalcheck`](skills/primitives/evalcheck/SKILL.md), [`adjudicate`](skills/primitives/adjudicate/SKILL.md)
+- **Investigate, Verify & Critique:** [`why`](skills/primitives/why/SKILL.md), [`teach`](skills/primitives/teach/SKILL.md), [`factcheck`](skills/primitives/factcheck/SKILL.md), [`multiview`](skills/primitives/multiview/SKILL.md), [`blast-radius`](skills/primitives/blast-radius/SKILL.md), [`interrogate`](skills/primitives/interrogate/SKILL.md), [`benchmark-checklist`](skills/primitives/benchmark-checklist/SKILL.md), [`verdict`](skills/primitives/verdict/SKILL.md), [`aura`](skills/primitives/aura/SKILL.md), [`narrate`](skills/primitives/narrate/SKILL.md), [`redteam`](skills/primitives/redteam/SKILL.md), [`coldread`](skills/primitives/coldread/SKILL.md), [`demock`](skills/primitives/demock/SKILL.md), [`evalcheck`](skills/primitives/evalcheck/SKILL.md), [`adjudicate`](skills/primitives/adjudicate/SKILL.md)
 
 ## Check & Install
 
 ```bash
-npm run check            # Strict gate across all 25 skills
+npm run check            # Strict gate across all 37 skills
 ./install.sh --dry-run   # Preview install across local runtimes
 ./install.sh             # Install doors + primitives
 ./install.sh --uninstall # Remove installed skills
@@ -44,4 +46,4 @@ npm run check            # Strict gate across all 25 skills
 
 ## Credits & License
 
-MIT. Adapted from [`lucifertrj/xqcstack`](https://github.com/lucifertrj/xqcstack) (MIT) and [`LilMGenius/paperthin`](https://github.com/LilMGenius/paperthin) (MIT). See [NOTICE](./NOTICE) and [LICENSE](./LICENSE).
+MIT. Adapted from [`lucifertrj/xqcstack`](https://github.com/lucifertrj/xqcstack) (MIT), [`LilMGenius/paperthin`](https://github.com/LilMGenius/paperthin) (MIT), and Lauren Tan's [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (MIT). See [NOTICE](./NOTICE) and [LICENSE](./LICENSE).
