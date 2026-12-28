@@ -37,10 +37,11 @@ Read [references/routing.md](./references/routing.md) for 2-axis stakes-based mo
 - Management and control-tower sessions never directly edit project source code, own a PR branch, or block on slow investigations directly; send PR-less read-only audits as async `delegate_task` subagents and settle concluded top-level sessions promptly.
 - Never use the uncensored model for routine swarms; reserve it for `fullsend` refusal-fallback cases and `fre` reverse engineering slices.
 - In every remote `environmentId` worker brief, state explicitly that the worker is already running locally on that target host and must not call `t3_environment_link` or remote T3 tools.
-- For remote linked environments, always verify authenticated providers, reachable commits, and host concurrency/isolation limits before dispatching.
+- For remote linked environments, always verify authenticated providers, reachable commits, account-pool quota headroom (zero-token `t3 usage limits` locally and via read-only 1-line SSH to one representative host per pool from the coordinator before large waves; never use SSH for task execution), and host concurrency/isolation limits before dispatching.
 - Never let two workers write the same file under `isolation: "shared"`.
 - In `read-only` mode, forbid every local or remote worker from modifying files or running mutating commands.
-- Retry a blocked worker once with a sharper brief; report a second failure as an explicit gap.
+- Never poll a running `delegate_task` with `task_status` + `sleep` loops or wrap it in blind retry scripts. Because `mode: "wait"` timeouts do not cancel the child, always call `task_cancel` on the timed-out or abandoned `taskId` before any retry, fallback switch, or script exit, cap retries tightly (never infinite), check that the work is not already recorded before relaunching, and use `mode: "async"` reactive wakeups (or `t3_thread_wait` with an adequate timeout when waiting explicitly). Never include infra-only hosts in batch worker target lists.
+- Retry a blocked worker once with a sharper brief (after cancelling the prior `taskId` if still active); report a second failure as an explicit gap.
 
 ## Verification
 
