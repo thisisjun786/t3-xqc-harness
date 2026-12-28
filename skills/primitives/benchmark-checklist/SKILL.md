@@ -15,6 +15,7 @@ Prevent bogus speedups, untuned comparisons, noisy single runs, and dead-code be
    - Write down the exact claim in shippable words (for example, "export is 30% faster at p50 on the 60k-row dataset"); the seven checks test that sentence.
    - Read the measurement script end to end and note what it times, counts, and ignores.
    - Check host load and CPU count (`uptime`, and `sysctl -n hw.ncpu` on macOS or `nproc` on Linux). If busy, identify what is running; if you cannot stop it, interleave sides so both experience the same noise and note the noise in the report.
+   - For bulk LLM benchmarks or paid batch evaluations, run a tiny 3-5 item pilot first to measure tokens/cost per item, project full-run cost, and apply an explicit budget cap before launching full scale.
    - For a quick ballpark requested by the user, one run is acceptable, still checking items 4 and 7 below, explicitly noting it is a single run, and skipping the rest unless the result looks suspicious. A choice between options is never a ballpark.
 2. **Run all seven vetting checks:**
    1. **Why not double? (Limiter):** Name the limiter from a separate unreported profiling run (profilers/tracers perturb timing). Inspect CPU per process (`top`, `pidstat`), runtime profilers (`node --cpu-prof`, `py-spy`, `perf`, or macOS `sample`), I/O wait, and syscall counts (`strace -c` on Linux), then map the hot spot to source. Watch the load generator too: if it saturates first, you measured the load generator. If a change did not move the number, find the limiter before calling it useless.
@@ -25,7 +26,7 @@ Prevent bogus speedups, untuned comparisons, noisy single runs, and dead-code be
    6. **Does it matter?** Pair any microbenchmark with the end-to-end path a user waits on, using realistic data sizes and concurrency, and report the micro result as a share of the whole (a 1% helper caps end-to-end speedup at 1%).
    7. **Did it even happen?** Confirm real work executed inside the timed region: request reached server, rows written, bytes read, and result consumed. Lazy code (uniterated generators, unawaited promises, dead-code elimination by the JIT) and timeouts produce numbers for work that never ran.
 3. **Report the verdict:**
-   - Lead with `faster`, `slower`, `no measurable difference`, or `inconclusive`.
+   - Lead with the evaluation class (`official public benchmark (%)`, `internal synthetic diagnostic`, or `speed microbenchmark`), exact sample size, and comparator alongside the verdict (`faster`, `slower`, `no measurable difference`, or `inconclusive`) so synthetic smoke checks are never mistaken for official benchmark scores.
    - Give the metric with its unit, run count, range, and named limiter (for example, "p50 41 ms to 33 ms, median of 7 runs per side, range 32 to 35 ms after, bound by JSON parsing on one core").
    - Call the verdict `inconclusive` whenever a claimed difference lacks a named limiter, a side ran untuned, or checks 4 or 7 could not be verified, and name the gap.
    - Keep a PR summary to one primary number; link run data, ranges, and limiter evidence in an artifact or notes file.

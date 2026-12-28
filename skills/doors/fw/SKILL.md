@@ -30,6 +30,7 @@ Give the user a fast, blunt, evidence-backed explanation without guessing from m
 - Read-only: never edit files, run mutating commands, or start implementation, even in `fwsw` or `fwvs` mode.
 - Trigger `arena` only when the user explicitly invokes `fwvs` or asks for competing hypotheses.
 - If the target source cannot be opened or read, stop and report what blocked access instead of guessing.
+- Check both default behavior and optional integrations, flags, or plugins before claiming a capability or proxy does not exist; never declare something unsupported outside what was actually inspected.
 - Never repeat the same finding across multiple sections or pad with boilerplate.
 - Degrade gracefully: if a primitive named above is not installed, run the read-only check directly and note it was unavailable.
 - Never call `fg` from `fw`. If the user mixed `fw` and `fg`, answer `fw` first and confirm before running `fg`.

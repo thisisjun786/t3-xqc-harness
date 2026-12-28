@@ -41,6 +41,8 @@ Read [references/routing.md](./references/routing.md) for 2-axis stakes-based mo
 - Never let two workers write the same file under `isolation: "shared"`.
 - In `read-only` mode, forbid every local or remote worker from modifying files or running mutating commands.
 - Never poll a running `delegate_task` with `task_status` + `sleep` loops or wrap it in blind retry scripts. Because `mode: "wait"` timeouts do not cancel the child, always call `task_cancel` on the timed-out or abandoned `taskId` before any retry, fallback switch, or script exit, cap retries tightly (never infinite), check that the work is not already recorded before relaunching, and use `mode: "async"` reactive wakeups (or `t3_thread_wait` with an adequate timeout when waiting explicitly). Never include infra-only hosts in batch worker target lists.
+- Distinguish dispatched (`starting`) from actively running before reporting a remote wave as running, and silently ignore late/duplicate completion alerts for items already recorded.
+- In PR team-lead sessions, confirm any CI failure alert matches the latest head commit SHA before acting, treat unreported required checks as pending (preferring auto-merge over premature manual merge attempts), and verify OS-specific changes on a real machine of that target OS before merging.
 - Retry a blocked worker once with a sharper brief (after cancelling the prior `taskId` if still active); report a second failure as an explicit gap.
 
 ## Verification
