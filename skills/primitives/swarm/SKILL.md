@@ -35,7 +35,7 @@ Read [references/routing.md](./references/routing.md) for 2-axis stakes-based mo
 
 - Call `orchestrator_capabilities` once per thread before the first `delegate_task`.
 - Never omit `modelSelection` on `t3_thread_launch` or `target` on `delegate_task`; never silently clone the coordinator's own model onto launched PR sessions or workers.
-- In every PR or execute launch brief, include a 1-line `Playbook:` directive telling the team lead to call `devkit` and read the matching playbook(s) before coding (for example `feature`, `bug-fix`, `opening-a-pr`, `refactor`, or `perf-issue`), so Claude/Opus sessions do not skip installed playbooks.
+- In every launch brief, include a 1-line `Door / Playbook:` directive: for PR/execute sessions, tell the team lead to invoke `fg` and `devkit` (reading the matching playbook(s) such as `feature`, `bug-fix`, `opening-a-pr`, `refactor`, or `perf-issue` before coding); for read-only research or audit sessions/workers, specify `fw` (research/explanation) or `fc` (audit/verdict) so Claude/Opus sessions do not skip the entry door or installed playbooks.
 - Management and control-tower sessions never directly edit project source code, own a PR branch, or block on slow investigations directly; send PR-less read-only audits as async `delegate_task` subagents and settle concluded top-level sessions promptly.
 - Never use the uncensored model for routine swarms; reserve it for `fullsend` refusal-fallback cases and `fre` reverse engineering slices.
 - In every remote `environmentId` worker brief, state explicitly that the worker is already running locally on that target host and must not call `t3_environment_link` or remote T3 tools.
