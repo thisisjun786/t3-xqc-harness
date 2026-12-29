@@ -27,6 +27,7 @@ Separate real working quality from plausible-looking AI slop and self-reported "
    - Weighing multiple independent model reviews strictly by cited evidence: Call the Skill tool with "adjudicate".
    - Auditing against engineering principles when relevant: Call the Skill tool with "devkit".
    - Auditing or verifying claims about an app, game, binary, firmware, or shipped artifact, or checking a reference report or design doc against the real artifact: Call the Skill tool with "fre" (read-only, uncensored lane, depends on the installed REA skill).
+   - Authorized gray-box security attack testing (pentest / exploit probing) against an isolated copy of the user's own app without modifying repo files: Call the Skill tool with "pentest".
 
 ## Rules
 
