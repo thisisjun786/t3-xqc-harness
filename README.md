@@ -1,13 +1,13 @@
 # t3-xqc-harness
 
-Four cognitive entry doors (`fw`, `fu`, `fg`, `fc`, each supporting `sw` parallel swarm and `vs` opt-in blind arena suffixes) routing **35 shared primitives** combining **xQc prompting loops**, **Paperthin verification skills**, and **Lauren Tan's pstack engineering kit** (24 principles + 19 T3-adapted playbooks) in **T3 Code**.
+Four cognitive entry doors (`fw`, `fu`, `fg`, `fc`, each supporting `sw` parallel swarm and `vs` opt-in blind arena suffixes) routing **34 shared primitives** combining **xQc prompting loops**, **Paperthin verification skills**, and **Lauren Tan's pstack engineering kit** (24 principles + 19 T3-adapted playbooks) in **T3 Code**.
 
 ## Architecture
 
 ```text
 skills/
 ├── doors/        fw · fu · fg · fc   (4 entry points, supporting sw and vs suffixes)
-└── primitives/   35 shared, door-agnostic skills called via the Skill tool (acyclic DAG)
+└── primitives/   34 shared, door-agnostic skills called via the Skill tool (acyclic DAG)
                   └── devkit/references/{principles.md, principles/*.md, playbooks.md, playbooks/*.md}
 ```
 
@@ -25,7 +25,7 @@ Every skill follows Paperthin's cross-runtime authoring contract enforced by `np
 | **[fg](skills/doors/fg/SKILL.md)** | `fgsw`, `fgvs` | Cook, apply devkit playbooks, swarm across T3 models, verify delivery | |
 | **[fc](skills/doors/fc/SKILL.md)** | `fcsw`, `fcvs` | Verify real artifacts, interrogate with repros, run blunt verdicts | Yes |
 
-## The 35 Shared Primitives (`skills/primitives/`)
+## The 34 Shared Primitives (`skills/primitives/`)
 
 Any door calls whichever primitives fit the job:
 
@@ -33,12 +33,12 @@ Any door calls whichever primitives fit the job:
 - **Engineering Devkit:** [`devkit`](skills/primitives/devkit/SKILL.md) ([24 principles](skills/primitives/devkit/references/principles.md) + [19 T3 playbooks](skills/primitives/devkit/references/playbooks.md)), [`architect`](skills/primitives/architect/SKILL.md), [`tdd`](skills/primitives/tdd/SKILL.md), [`figure-it-out`](skills/primitives/figure-it-out/SKILL.md), [`show-me-your-work`](skills/primitives/show-me-your-work/SKILL.md)
 - **Intent, Framing & Scope:** [`decode`](skills/primitives/decode/SKILL.md), [`sharpen`](skills/primitives/sharpen/SKILL.md), [`reframe`](skills/primitives/reframe/SKILL.md), [`readback`](skills/primitives/readback/SKILL.md), [`aim`](skills/primitives/aim/SKILL.md), [`trim`](skills/primitives/trim/SKILL.md)
 - **Build, Clean & Learn:** [`cook`](skills/primitives/cook/SKILL.md), [`fullsend`](skills/primitives/fullsend/SKILL.md), [`clean-v0`](skills/primitives/clean-v0/SKILL.md), [`debloat`](skills/primitives/debloat/SKILL.md), [`backprop`](skills/primitives/backprop/SKILL.md)
-- **Investigate, Verify & Critique:** [`why`](skills/primitives/why/SKILL.md), [`teach`](skills/primitives/teach/SKILL.md), [`factcheck`](skills/primitives/factcheck/SKILL.md), [`multiview`](skills/primitives/multiview/SKILL.md), [`blast-radius`](skills/primitives/blast-radius/SKILL.md), [`interrogate`](skills/primitives/interrogate/SKILL.md), [`pentest`](skills/primitives/pentest/SKILL.md) (authorized gray-box attack testing on an isolated copy of the user's own app, running offensive probe slices on the uncensored lane), [`benchmark-checklist`](skills/primitives/benchmark-checklist/SKILL.md), [`verdict`](skills/primitives/verdict/SKILL.md), [`aura`](skills/primitives/aura/SKILL.md), [`narrate`](skills/primitives/narrate/SKILL.md), [`redteam`](skills/primitives/redteam/SKILL.md), [`coldread`](skills/primitives/coldread/SKILL.md), [`demock`](skills/primitives/demock/SKILL.md), [`evalcheck`](skills/primitives/evalcheck/SKILL.md), [`adjudicate`](skills/primitives/adjudicate/SKILL.md)
+- **Investigate, Verify & Critique:** [`why`](skills/primitives/why/SKILL.md), [`teach`](skills/primitives/teach/SKILL.md), [`factcheck`](skills/primitives/factcheck/SKILL.md), [`multiview`](skills/primitives/multiview/SKILL.md), [`blast-radius`](skills/primitives/blast-radius/SKILL.md), [`interrogate`](skills/primitives/interrogate/SKILL.md), [`benchmark-checklist`](skills/primitives/benchmark-checklist/SKILL.md), [`verdict`](skills/primitives/verdict/SKILL.md), [`aura`](skills/primitives/aura/SKILL.md), [`narrate`](skills/primitives/narrate/SKILL.md), [`redteam`](skills/primitives/redteam/SKILL.md), [`coldread`](skills/primitives/coldread/SKILL.md), [`demock`](skills/primitives/demock/SKILL.md), [`evalcheck`](skills/primitives/evalcheck/SKILL.md), [`adjudicate`](skills/primitives/adjudicate/SKILL.md)
 
 ## Check & Install
 
 ```bash
-npm run check              # Strict gate across all 39 skills
+npm run check              # Strict gate across all 38 skills
 ./install.sh --dry-run     # Preview install across local runtimes
 ./install.sh               # Install doors + primitives
 ./install.sh --uninstall   # Remove installed skills
