@@ -11,7 +11,7 @@ Separate real working quality from plausible-looking AI slop and self-reported "
 
 ## Workflow
 
-1. Open the actual artifacts, diffs, logs, or running outputs directly; never trust an earlier summary or "it compiles" claim.
+1. Open the actual artifacts, diffs, logs, or running outputs directly; never trust an earlier summary or "it compiles" claim. For UI, frontend, or visual targets, render the screen, capture screenshots of key states/viewports, and visually inspect the images directly instead of auditing code or CSS alone.
 2. When the user invokes `fcvs` to judge competing existing variants or proposals side by side, Call the Skill tool with "arena" in read-only judging mode under neutral labels.
 3. When the user invokes `fcsw`, Call the Skill tool with "swarm" in Tier 2 control-tower multi-session read-only mode (opening dedicated read-only audit sessions per domain/PR and using remote hosts only when justified). When plain `fc` runs multiple independent checks (defects, mocks, eval leakage, cold read, aura), Call the Skill tool with "swarm" in Tier 1 local read-only mode.
 4. For progress checks, compare real state against open asks and list what is verified done, what is still open, and any mismatched report.
@@ -40,6 +40,6 @@ Separate real working quality from plausible-looking AI slop and self-reported "
 
 Before replying, confirm:
 
-1. Real artifacts or diffs were inspected directly rather than relying on memory or prior claims.
+1. Real artifacts, diffs, or rendered screenshots (for UI/visual targets, or an explicit unverified gap if capture was impossible) were inspected directly rather than relying on memory or prior claims.
 2. Every verdict or finding cites checkable evidence and distinguishes verified facts from unverified items.
 3. No project files were edited during the check.

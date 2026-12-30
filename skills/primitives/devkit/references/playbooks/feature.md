@@ -14,7 +14,7 @@
    - **Several valid shapes** (error handling, abstraction layer, test structure): use `arena` when the user opted into a bakeoff, so independent candidates surface the alternatives and evidence guards the pick. Otherwise settle the shape in `architect` and record the rejected alternatives.
    - **Delegation is mandatory here.** There is no skip-with-reason escape, and the devkit `laziness-protocol` principle does not override it. The gain is review separation, not lines saved. A delegate forbidden to spawn satisfies this by owning the diff directly with the same review separation. Never reply "standing by" while waiting on a nested agent.
    - **Edit surgically.** Re-ground against the source for upstream-derived files. Port shared-primitive improvements to all consumers and verify each. Commit liberally.
-5. Verify on the matching surface. "Inconclusive" or wrong-surface is not a pass. Flag it.
+5. Verify on the matching surface. "Inconclusive" or wrong-surface is not a pass. Flag it. For any UI, layout, or visual change, render the real screen, capture screenshots of key states (and desktop/mobile viewports if responsive), and visually inspect the images directly; build, typecheck, unit tests, or DOM-only checks are not visual proof.
 6. Rebase into small, ordered commits and stack follow-ups. Build, verify, and commit each small unit before the next (the devkit `sequence-verifiable-units` principle).
 7. If the design is contested, run `interrogate` before shipping. If a small diff touches shared code, run `blast-radius`.
 8. Run [opening-a-pr](./opening-a-pr.md).

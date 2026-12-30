@@ -22,7 +22,7 @@ Drive a task from intent to verified artifact without forcing the user to microm
 9. When the goal is a reference report, design doc, or reimplemented feature derived from an installed app, game, binary, firmware, or shipped artifact, Call the Skill tool with "fre" so every slice runs on the uncensored lane through the installed REA skill and the deliverable cites its evidence.
 10. After landing substantial edits or messy patches, Call the Skill tool twice, for "clean-v0" and "debloat", so the result reads as a clean v0 with zero dead scaffolding.
 11. When a user correction revealed a recurring pattern worth encoding, Call the Skill tool with "backprop" to carry the lesson back into durable rules or docs.
-12. Verify the final real artifact directly (run tests, inspect actual output/diff) before reporting in plain, concise everyday language what changed, what passed, and any unverified gaps (roughly 10-15 lines by default, hiding raw commands or jargon unless asked).
+12. Verify the final real artifact directly (run tests, inspect actual output/diff, and for any UI, frontend, layout, or visual change, render the real screen, capture screenshots of key states and viewports, and visually inspect the images directly rather than trusting build, typecheck, or DOM-only checks; mark visual checks explicitly unverified if capture cannot run on the host) before reporting in plain, concise everyday language what changed, what passed, and any unverified gaps (roughly 10-15 lines by default, hiding raw commands or jargon unless asked).
 
 ## Rules
 
@@ -37,6 +37,6 @@ Drive a task from intent to verified artifact without forcing the user to microm
 
 Before reporting done, confirm:
 
-1. The real artifact was opened or executed and satisfies the stated stopping point.
+1. The real artifact was opened or executed (including captured and visually inspected screenshots for any UI/visual change, or an explicit unverified gap if capture was impossible) and satisfies the stated stopping point.
 2. Verified results and any unverified gaps are reported clearly and separately.
 3. No unrequested abstractions or dead patch residue remain in the diff.

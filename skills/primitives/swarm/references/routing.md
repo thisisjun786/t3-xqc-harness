@@ -49,7 +49,7 @@ Route each slice independently by both its shape and how hard or high-stakes it 
 ```text
 [BRIEF]
 - Mode: read-only | execute
-- Door / Playbook: execute/PR -> invoke `fg` and `devkit` (read the matching playbook(s) such as `feature`, `bug-fix`, `opening-a-pr`, `refactor`, or `perf-issue` before coding); read-only -> invoke `fw` (research) or `fc` (audit/verdict).
+- Door / Playbook: execute/PR -> invoke `fg` and `devkit` (read the matching playbook(s) such as `feature`, `bug-fix`, `opening-a-pr`, `refactor`, or `perf-issue` before coding); read-only -> invoke `fw` (research) or `fc` (audit/verdict). For UI/visual slices, capture real screenshots of key states/viewports and visually inspect the images before reporting done (or mark visual check explicitly UNVERIFIED).
 - Goal: <observable outcome + verification command>
 - Owned Slice: <exclusive files/paths, branch/commit base, or audit lens>
 - Rules: stay inside owned slice; do not re-delegate unless authorized here.
