@@ -1,0 +1,4 @@
+interface:
+  display_name: "harden"
+  short_description: "100x hot-path speedup, invariant proofs, and property tests"
+  default_prompt: "Use $harden to speed up this hot path and lock its implicit invariants with property tests."

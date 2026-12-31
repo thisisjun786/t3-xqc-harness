@@ -7,7 +7,7 @@ Open only the matching engineering principles and T3 Code playbooks for the acti
 
 ## Goal
 
-Give `fg`, `fc`, and `fu` progressive access to 24 engineering principles and 19 T3-adapted playbooks without bloating baseline context. The indexes live in [principles.md](./references/principles.md) and [playbooks.md](./references/playbooks.md).
+Give `fg`, `fc`, and `fu` progressive access to 25 engineering principles and 19 T3-adapted playbooks without bloating baseline context. The indexes live in [principles.md](./references/principles.md) and [playbooks.md](./references/playbooks.md).
 
 ## Workflow
 

@@ -30,6 +30,7 @@ Use this index to choose only the principles relevant to the current task. Open 
 - [Fix Root Causes](./principles/fix-root-causes.md). When debugging symptoms or considering a guard or retry.
 - [Sequence Work into Verifiable Units](./principles/sequence-verifiable-units.md). When doing multi-step sweeps, migrations, or stacked delivery.
 - [Test Behavior, Not Implementation](./principles/test-behavior-not-implementation.md). When writing, changing, or keeping a test.
+- [Prove Invariants](./principles/prove-invariants.md). When writing or optimizing core logic, parsers, state machines, storage, math/settlement, or concurrency paths where silent edge cases can break.
 - [Explain the Number](./principles/explain-the-number.md). Before measuring or trusting performance or evaluation numbers.
 
 ## Delegation

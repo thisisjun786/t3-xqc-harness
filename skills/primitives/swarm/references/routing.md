@@ -18,6 +18,16 @@ Call `orchestrator_capabilities` once per thread before the first `delegate_task
      - **Astra team-lead / orchestrator (`codex/gpt-6.3-astra`, `reasoningEffort: "high"`) [NARROW SPECIALIST]:** Use only for dedicated specialist tracks: hard low-level/concurrency/race bugs, security/masking/auth, CI/infra, strict invariants, and blind audit/review tracks (avoid `"xhigh"` or higher by default to prevent overthinking).
      - **DeepSeek exception (`pi` `experiential/deepseek-flash-latest`, `thinking: "high"`):** Only when an entire independent track is pure bulk mechanical processing with no design judgment.
      - **Single control tower & unrestricted internal subagents:** Only the project's single control-tower session opens new top-level sessions (`t3_thread_launch`); when a project already has an appointed control tower in `MEMORY.md`, side discussion threads hand confirmed specs back to the control tower instead of spawning duplicate top-level sessions. Each top-level team-lead session owns its PR/domain end to end and may freely spawn any internal `delegate_task` subagents (`Luna`, `Sol`, `DeepSeek Flash`, `Opus 5.6`, `Astra`) using explicit `target` from the 2-axis table below (including Opus calling Astra/Opus or Astra calling Opus/Astra). Leaf `delegate_task` workers do not re-delegate unless explicitly authorized.
+   - **Dual-Lane Trailing Hardening Pipeline (Continuous Multi-PR & `/goal` Loops):** When a control tower advances sequential development units (`Unit N -> Unit N+1`), decouple forward delivery from deep hardening instead of stalling feature work:
+     ```text
+     [Unit N merged] --+--> (Forward Lane) start Unit N+1 immediately
+                       +--> (Trailing Harden Lane) run `harden` PR on merged Unit N
+                            (10x-100x hot-path speedup w/ vetted before/after
+                             + implicit invariant proof / counterexample hunt / property tests)
+                            -> once merged, rotate immediately to newly merged Unit N+1
+     ```
+     - **Auto-skip non-core units:** Skip docs, pure UI copy, and trivial 1-2 line config PRs; run trailing `harden` only on units with real logic, parsers, state machines, storage, APIs, or hot paths.
+     - **Conflict discipline:** Run the trailing `harden` PR in parallel with Unit N+1 whenever touched files are disjoint; serialize or wait when Unit N+1 heavily modifies the same files. Launch trailing hardening sessions with `Door / Playbook: fg + harden + devkit` (default `Opus 5.6` for structural redesign/hot-path work, or `Astra` for low-level concurrency/security/strict-invariant hardening).
    - **Active coordination & sidebar hygiene:** Track and steer sessions via `t3_thread_list`, `t3_thread_read`, and `t3_thread_send`, verify combined cross-PR integration back in the coordinator, and call `t3_thread_organize(action: "settle")` as soon as a PR merges or a dialogue/audit finishes so only live work remains in the sidebar.
    - **Role-based host placement (`t3_environment_links`):**
      - **Coordinator host (local):** Always keep Control Tower and Dialogue sessions on the local coordinator host for instant low-latency interaction.
@@ -49,7 +59,7 @@ Route each slice independently by both its shape and how hard or high-stakes it 
 ```text
 [BRIEF]
 - Mode: read-only | execute
-- Door / Playbook: execute/PR -> invoke `fg` and `devkit` (read the matching playbook(s) such as `feature`, `bug-fix`, `opening-a-pr`, `refactor`, or `perf-issue` before coding); read-only -> invoke `fw` (research) or `fc` (audit/verdict). For UI/visual slices, capture real screenshots of key states/viewports and visually inspect the images before reporting done (or mark visual check explicitly UNVERIFIED).
+- Door / Playbook: execute/PR -> invoke `fg` and `devkit` (read the matching playbook(s) such as `feature`, `bug-fix`, `opening-a-pr`, `refactor`, or `perf-issue` before coding); trailing hardening PR -> invoke `fg`, `harden`, and `devkit`; read-only -> invoke `fw` (research) or `fc` (audit/verdict). For UI/visual slices, capture real screenshots of key states/viewports and visually inspect the images before reporting done (or mark visual check explicitly UNVERIFIED).
 - Goal: <observable outcome + verification command>
 - Owned Slice: <exclusive files/paths, branch/commit base, or audit lens>
 - Rules: stay inside owned slice; do not re-delegate unless authorized here.
