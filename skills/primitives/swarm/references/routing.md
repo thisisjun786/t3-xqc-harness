@@ -22,11 +22,12 @@ Call `orchestrator_capabilities` once per thread before the first `delegate_task
      ```text
      [Unit N merged] --+--> (Forward Lane) start Unit N+1 immediately
                        +--> (Trailing Harden Lane) run `harden` PR on merged Unit N
-                            (10x-100x hot-path speedup w/ vetted before/after
-                             + implicit invariant proof / counterexample hunt / property tests)
+                            (10x-100x speedup w/ vetted before/after + aggressive code deletion
+                             + past bug fixes -> property tests + implicit invariant proof/counterexamples
+                             + replace enforceable agent-facing prose with code/types/lints/tests)
                             -> once merged, rotate immediately to newly merged Unit N+1
      ```
-     - **Auto-skip non-core units:** Skip docs, pure UI copy, and trivial 1-2 line config PRs; run trailing `harden` only on units with real logic, parsers, state machines, storage, APIs, or hot paths.
+     - **Auto-skip non-core units:** Skip pure UI copy and trivial 1-2 line config PRs; run trailing `harden` on units with real logic, parsers, state machines, storage, APIs, hot paths, or enforceable agent-facing rules/specs.
      - **Conflict discipline:** Run the trailing `harden` PR in parallel with Unit N+1 whenever touched files are disjoint; serialize or wait when Unit N+1 heavily modifies the same files. Launch trailing hardening sessions with `Door / Playbook: fg + harden + devkit` (default `Opus 5.6` for structural redesign/hot-path work, or `Astra` for low-level concurrency/security/strict-invariant hardening).
    - **Active coordination & sidebar hygiene:** Track and steer sessions via `t3_thread_list`, `t3_thread_read`, and `t3_thread_send`, verify combined cross-PR integration back in the coordinator, and call `t3_thread_organize(action: "settle")` as soon as a PR merges or a dialogue/audit finishes so only live work remains in the sidebar.
    - **Role-based host placement (`t3_environment_links`):**

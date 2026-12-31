@@ -1,4 +1,4 @@
 interface:
   display_name: "harden"
-  short_description: "100x hot-path speedup, invariant proofs, and property tests"
-  default_prompt: "Use $harden to speed up this hot path and lock its implicit invariants with property tests."
+  short_description: "100x speedup, code deletion, invariant proofs, property tests"
+  default_prompt: "Use $harden to speed up, simplify, prove invariants, and seal this unit with property tests."
