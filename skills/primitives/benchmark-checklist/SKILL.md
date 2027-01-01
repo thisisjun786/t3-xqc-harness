@@ -29,13 +29,14 @@ Prevent bogus speedups, untuned comparisons, noisy single runs, and dead-code be
    - Lead with the evaluation class (`official public benchmark (%)`, `internal synthetic diagnostic`, or `speed microbenchmark`), exact sample size, and comparator alongside the verdict (`faster`, `slower`, `no measurable difference`, or `inconclusive`) so synthetic smoke checks are never mistaken for official benchmark scores.
    - Give the metric with its unit, run count, range, and named limiter (for example, "p50 41 ms to 33 ms, median of 7 runs per side, range 32 to 35 ms after, bound by JSON parsing on one core").
    - Call the verdict `inconclusive` whenever a claimed difference lacks a named limiter, a side ran untuned, or checks 4 or 7 could not be verified, and name the gap.
-   - Keep a PR summary to one primary number; link run data, ranges, and limiter evidence in an artifact or notes file.
+   - Keep a PR title and headline summary to one primary **realistic-scale end-to-end metric with absolute times** (never headline isolated in-memory or no-op micro-multipliers as full-system speedups; place micro details in the PR body), commit the reproducible benchmark script/command instead of leaving it in `/tmp`, and re-measure on the final rebased/merged head.
    - For perf investigations, vet the baseline before planning from it; for hillclimb harnesses, vet the harness before freezing it so error and work counts run automatically on every keep or revert.
 
 ## Rules
 
 - Never pick a winner from an untuned run or treat a single-run ballpark as an option comparison.
 - Never report numbers from an instrumented/profiling run as the benchmark headline.
+- Never headline isolated in-memory micro-multipliers in PR titles as full-system speedups, never leave the benchmark harness uncommitted in `/tmp`, and never claim a speedup without re-measuring on the final head.
 - Never omit error counts, correctness verification, or proof that timed work actually executed.
 - Respect read-only callers (`fc`, `fw`): never edit benchmark scripts or repo files during a read-only audit; report missing instrumentation as a gap.
 - Answer every check from measured run evidence, not guesswork from reading source.
