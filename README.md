@@ -1,5 +1,7 @@
 # t3-xqc-harness
 
+> **Archived — Merged into [`thisisjun786/t3-daedalus`](https://github.com/thisisjun786/t3-daedalus) (Daedalus for T3).** Active development of all 40 agent skills, doors, and primitives now lives in [`thisisjun786/t3-daedalus`](https://github.com/thisisjun786/t3-daedalus). This repository is preserved read-only for historical reference.
+
 Four cognitive entry doors (`fw`, `fu`, `fg`, `fc`, each supporting `sw` parallel swarm and `vs` opt-in blind arena suffixes) routing **35 shared primitives** combining **xQc prompting loops**, **Paperthin verification skills**, and **Lauren Tan's pstack engineering kit** (25 principles + 19 T3-adapted playbooks) in **T3 Code**.
 
 ## Architecture
